@@ -680,7 +680,7 @@
     "roles": [
       1
     ],
-    "profileLabel": "Керри • Маг-иммун • Хил (без Swiftslash)",
+    "profileLabel": "РљРµСЂСЂРё вЂў РњР°Рі-РёРјРјСѓРЅ вЂў РҐРёР» (Р±РµР· Swiftslash)",
     "powerSpike": "18–36 мин",
     "baseWinrate": 48.9,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png?",
@@ -973,7 +973,7 @@
     ],
     "profileLabel": "Темп • Минус броня",
     "powerSpike": "14–30 мин",
-    "baseWinrate": 46.9,
+    "baseWinrate": 46.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png?",
     "draftNeedsProvided": [
       "waveclear",
@@ -4597,7 +4597,7 @@
     ],
     "profileLabel": "Carry • Pusher",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 49.3,
+    "baseWinrate": 49.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dragon_knight.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7884,7 +7884,7 @@
     "roles": [
       1
     ],
-    "profileLabel": "Универсал • Сплитпуш (7.42a)",
+    "profileLabel": "РЈРЅРёРІРµСЂСЃР°Р» вЂў РЎРїР»РёС‚РїСѓС€ (7.42a)",
     "powerSpike": "22–40 мин",
     "baseWinrate": 55.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/meepo.png?",
@@ -9870,7 +9870,7 @@
       3,
       5
     ],
-    "profileLabel": "Сустейн • Сильный диспел",
+    "profileLabel": "РЎСѓСЃС‚РµР№РЅ вЂў РЎРёР»СЊРЅС‹Р№ РґРёСЃРїРµР»",
     "powerSpike": "18–38 мин",
     "baseWinrate": 55.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abaddon.png?",
@@ -10013,8 +10013,8 @@
       4,
       5
     ],
-    "profileLabel": "Срез базовой брони • Аура",
-    "powerSpike": "16–38 мин",
+    "profileLabel": "РЎСЂРµР· Р±Р°Р·РѕРІРѕР№ Р±СЂРѕРЅРё вЂў РђСѓСЂР°",
+    "powerSpike": "16вЂ“38 РјРёРЅ",
     "baseWinrate": 53.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/elder_titan.png?",
     "draftNeedsProvided": [
@@ -11420,7 +11420,7 @@
       5,
       2
     ],
-    "profileLabel": "Контроль • Дубль ульты",
+    "profileLabel": "РљРѕРЅС‚СЂРѕР»СЊ вЂў Р”СѓР±Р»СЊ СѓР»СЊС‚С‹",
     "powerSpike": "15–40 мин",
     "baseWinrate": 52.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/grimstroke.png?",
@@ -11673,7 +11673,7 @@
       1,
       2
     ],
-    "profileLabel": "Мобильность • 125% Potency",
+    "profileLabel": "РњРѕР±РёР»СЊРЅРѕСЃС‚СЊ вЂў 125% Potency",
     "powerSpike": "16–35 мин",
     "baseWinrate": 50.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/void_spirit.png?",
@@ -11692,7 +11692,7 @@
     "probableBuilds": [
       {
         "id": "vs_deso",
-        "label": "Керри Desolator (125% Item Potency)",
+        "label": "РљРµСЂСЂРё Desolator (125% Item Potency)",
         "role": 1,
         "probability": 0.55,
         "items": [
@@ -11708,7 +11708,7 @@
       },
       {
         "id": "vs_magic",
-        "label": "Мид Kaya+Sange + Aghs + Octarine",
+        "label": "РњРёРґ Kaya+Sange + Aghs + Octarine",
         "role": 2,
         "probability": 0.45,
         "items": [
@@ -11744,8 +11744,8 @@
           "skadi",
           "bloodthorn"
         ],
-        "skillOrder": "E → Q → R → Stats",
-        "talents": "10R · 15L · 20R · 25L",
+        "skillOrder": "E в†’ Q в†’ R в†’ Stats",
+        "talents": "10R В· 15L В· 20R В· 25L",
         "neutrals": {
           "t1": [
             "Red Ledger"
@@ -12312,7 +12312,7 @@
       2,
       3
     ],
-    "profileLabel": "Темп • Пробив BKB",
+    "profileLabel": "РўРµРјРї вЂў РџСЂРѕР±РёРІ BKB",
     "powerSpike": "10–26 мин",
     "baseWinrate": 50.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/primal_beast.png?",
@@ -12593,7 +12593,7 @@
     }
   },
   {
-    "id": 156,
+    "id": 150,
     "slug": "bex",
     "name": "Bex & Bogg",
     "attr": "int",
@@ -12602,8 +12602,8 @@
       5,
       2
     ],
-    "profileLabel": "Безумие • Космический контроль",
-    "powerSpike": "18–50+ мин",
+    "profileLabel": "Р‘РµР·СѓРјРёРµ вЂў РљРѕСЃРјРёС‡РµСЃРєРёР№ РєРѕРЅС‚СЂРѕР»СЊ",
+    "powerSpike": "18вЂ“50+ РјРёРЅ",
     "baseWinrate": 49.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bex.png",
     "draftNeedsProvided": [
@@ -12624,7 +12624,7 @@
     "probableBuilds": [
       {
         "id": "bex_sup",
-        "label": "Поз. 4: Bloodslinger + Shard + Aghs (7.42a)",
+        "label": "РџРѕР·. 4: Bloodslinger + Shard + Aghs (7.42a)",
         "role": 4,
         "probability": 0.75,
         "items": [
@@ -12661,8 +12661,8 @@
           "octarine_core",
           "starforge"
         ],
-        "skillOrder": "Q → E → W → R",
-        "talents": "10R · 15L · 20R · 25L",
+        "skillOrder": "Q в†’ E в†’ W в†’ R",
+        "talents": "10R В· 15L В· 20R В· 25L",
         "neutrals": {
           "t1": [
             "Pollywog Charm",
@@ -12692,7 +12692,7 @@
       3,
       4
     ],
-    "profileLabel": "Ауры • Бард-фронтлайн",
+    "profileLabel": "РђСѓСЂС‹ вЂў Р‘Р°СЂРґ-С„СЂРѕРЅС‚Р»Р°Р№РЅ",
     "powerSpike": "14–32 мин",
     "baseWinrate": 49.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/largo.png?",
