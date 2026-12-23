@@ -1,6 +1,7 @@
 export type Role = 1 | 2 | 3 | 4 | 5;
 export type PrimaryAttr = 'str' | 'agi' | 'int' | 'all';
 export type BuildPhase = 'start' | 'core' | 'late';
+export type CounterSort = 'advantage' | 'winrate' | 'synergy';
 
 export type ThreatTag =
   | 'evasion'
@@ -79,6 +80,7 @@ export interface HeroRecord {
 
 export interface ItemRecord {
   id: string;
+  iconSlug?: string;
   name: string;
   cost: number;
   phase: BuildPhase;
@@ -93,11 +95,19 @@ export interface MatchupEdge {
   advantage: number;
   verdictBadge: 'СИЛЬНЫЙ КОНТР' | 'ТЕМП-ПЛЮС' | 'КОМФОРТ' | 'ОПАСНО';
   reason: string;
+  source?: 'manual' | 'opendota';
+  winrate?: number;
+  games?: number;
 }
 
+// Компактный формат матрицы: [advantage, winrate, games]
+export type MatchupTuple = [number, number, number];
+
 export interface MatchupDatabase {
+  updatedAt?: string;
   edges: MatchupEdge[];
   synergies: Record<string, Record<string, number>>;
+  matrix?: Record<string, Record<string, MatchupTuple>>;
 }
 
 export interface DraftSlot {

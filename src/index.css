@@ -26,6 +26,10 @@
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out;
 }
 
+.hero-void-stage:hover img {
+  transform: scale(1.04);
+}
+
 .hero-void-stage::after {
   content: "";
   position: absolute;
@@ -44,7 +48,13 @@
 }
 
 .scanline-thumb img {
-  filter: grayscale(100%) contrast(165%) brightness(1.05);
+  filter: grayscale(100%) contrast(155%) brightness(1.05);
+  transition: filter 180ms ease-out, transform 180ms ease-out;
+}
+
+.scanline-thumb:hover img {
+  filter: grayscale(35%) contrast(125%) brightness(1.08);
+  transform: scale(1.05);
 }
 
 .scanline-thumb::after {
@@ -54,8 +64,8 @@
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    rgba(2, 3, 4, 0.55) 0px,
-    rgba(2, 3, 4, 0.55) 1px,
+    rgba(2, 3, 4, 0.45) 0px,
+    rgba(2, 3, 4, 0.45) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -75,10 +85,11 @@
   transform: translateY(-1px);
   box-shadow: 0 0 38px rgba(240, 244, 250, 0.52);
 }
+.crt-cta:active { transform: scale(0.97); }
 
 .crt-ghost {
   border: 1px solid rgba(240, 244, 250, 0.24);
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
 }
 .crt-ghost:hover {
   border-color: rgba(240, 244, 250, 0.65);
@@ -93,4 +104,13 @@
     transparent 2px,
     transparent 6px
   );
+}
+
+@keyframes crtEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.crt-enter {
+  animation: crtEnter 240ms cubic-bezier(0.2, 0, 0, 1);
 }

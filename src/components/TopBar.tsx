@@ -3,11 +3,18 @@ import { useState } from 'react';
 interface TopBarProps {
   filledSlots: number;
   neededRoleLabel: string;
+  matrixCoverage: number;
   onReset: () => void;
   onImportMatch: (matchId: string) => Promise<void>;
 }
 
-export function TopBar({ filledSlots, neededRoleLabel, onReset, onImportMatch }: TopBarProps) {
+export function TopBar({
+  filledSlots,
+  neededRoleLabel,
+  matrixCoverage,
+  onReset,
+  onImportMatch,
+}: TopBarProps) {
   const [importOpen, setImportOpen] = useState(false);
   const [matchId, setMatchId] = useState('');
   const [loading, setLoading] = useState(false);
@@ -36,8 +43,8 @@ export function TopBar({ filledSlots, neededRoleLabel, onReset, onImportMatch }:
           <span className="font-display text-title-md tracking-widest text-primary phosphor-glow">
             AEGIS // 7.42a
           </span>
-          <span className="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant border-l border-outline-variant pl-gutter-md">
-            СЛОТЫ {String(filledSlots).padStart(2, '0')}/10 • {neededRoleLabel}
+          <span className="hidden lg:inline-block font-mono text-mono-sm text-on-surface-variant border-l border-outline-variant pl-gutter-md">
+            СЛОТЫ {String(filledSlots).padStart(2, '0')}/10 • {neededRoleLabel} • БАЗА {matrixCoverage > 0 ? `${matrixCoverage} ГЕРОЕВ` : 'ЯДРО 7.42a'}
           </span>
         </div>
 
@@ -56,7 +63,7 @@ export function TopBar({ filledSlots, neededRoleLabel, onReset, onImportMatch }:
           </button>
 
           {importOpen && (
-            <form onSubmit={handleSubmit} className="absolute right-0 top-12 w-72 p-gutter-md bg-surface-container border border-outline-variant shadow-2xl z-50 flex flex-col gap-gutter-sm">
+            <form onSubmit={handleSubmit} className="absolute right-0 top-12 w-72 p-gutter-md bg-surface-container border border-outline-variant shadow-2xl z-50 flex flex-col gap-gutter-sm crt-enter">
               <span className="font-mono text-mono-sm text-on-surface-variant uppercase">OpenDota Match ID</span>
               <input
                 type="text"

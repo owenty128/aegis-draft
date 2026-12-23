@@ -1,37 +1,58 @@
+import { useState } from 'react';
 import type { ScoredCandidate } from '../engine/draftScorer';
-import type { Role } from '../types/dota';
+import type { CounterSort, Role } from '../types/dota';
 
 interface CounterRailProps {
   candidates: ScoredCandidate[];
   selectedSlug: string;
   roleFilter: Role | 'all';
+  sortBy: CounterSort;
   onRoleChange: (role: Role | 'all') => void;
+  onSortChange: (sort: CounterSort) => void;
   onSelectHero: (slug: string) => void;
 }
 
 const ROLE_TABS: { value: Role | 'all'; label: string }[] = [
   { value: 'all', label: 'Все' },
-  { value: 1, label: 'Pos 1' },
+  { value: 1, label: 'P1' },
   { value: 2, label: 'Мид' },
-  { value: 3, label: 'Pos 3' },
-  { value: 4, label: 'Pos 4' },
-  { value: 5, label: 'Pos 5' },
+  { value: 3, label: 'P3' },
+  { value: 4, label: 'P4' },
+  { value: 5, label: 'P5' },
+];
+
+const SORT_TABS: { value: CounterSort; label: string }[] = [
+  { value: 'advantage', label: 'Контр' },
+  { value: 'winrate', label: 'Винрейт' },
+  { value: 'synergy', label: 'Синергия' },
 ];
 
 export function CounterRail({
   candidates,
   selectedSlug,
   roleFilter,
+  sortBy,
   onRoleChange,
+  onSortChange,
   onSelectHero,
 }: CounterRailProps) {
+  const [search, setSearch] = useState('');
+
+  const visible = candidates
+    .filter((c) => {
+      const q = search.trim().toLowerCase();
+      if (!q) return true;
+      return c.hero.name.toLowerCase().includes(q) || c.hero.slug.includes(q);
+    })
+    .slice(0, search.trim() ? 10 : 7);
+
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-gutter-xs">
       <div className="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
         <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
           ТОП КОНТРПИКОВ
         </span>
-        <div className="flex items-center gap-gutter-xs">
+        <div className="flex items-center gap-1">
           {ROLE_TABS.map((tab) => {
             const active = roleFilter === tab.value;
             return (
@@ -52,8 +73,32 @@ export function CounterRail({
         </div>
       </div>
 
+      <div className="flex items-center gap-gutter-xs pt-gutter-xs">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Быстрый фильтр из 128 героев..."
+          className="flex-1 bg-surface-dim border border-outline-variant text-primary font-mono text-mono-sm px-gutter-sm py-1 focus:border-primary focus:ring-0"
+        />
+        <div className="flex items-center border border-outline-variant">
+          {SORT_TABS.map((s) => (
+            <button
+              key={s.value}
+              type="button"
+              onClick={() => onSortChange(s.value)}
+              className={`px-2 py-1 font-mono text-[11px] transition-colors ${
+                sortBy === s.value ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="divide-y divide-outline-variant border-b border-outline-variant">
-        {candidates.slice(0, 6).map((c, idx) => {
+        {visible.map((c, idx) => {
           const active = c.hero.slug === selectedSlug;
           return (
             <button
