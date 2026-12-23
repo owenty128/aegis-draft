@@ -1,41 +1,1280 @@
 [
-  {"id":"vanguard","name":"Vanguard","cost":1700,"phase":"start","counters":["armor_block"],"counterReasons":{"phys_crit":"Срезает ранний физ-урон и криты на линии","phys_sustained":"Срезает урон тычек на линии","illusions":"Почти полностью гасит урон ранних иллюзий"},"defaultReason":"Плотность и размен на линии"},
-  {"id":"phase_boots","name":"Phase Boots","cost":1450,"phase":"start","counters":["armor_block"],"counterReasons":{"phys_crit":"Броня против критов и выход из замедлений","phys_sustained":"Броня и мобильность в разменах"},"defaultReason":"Броня, +15 урона и прохождение сквозь крипов"},
-  {"id":"arcane_boots","name":"Arcane Boots","cost":1400,"phase":"start","counters":[],"counterReasons":{},"defaultReason":"Стабильный манапул для спама кнопками (+150 маны в 7.42)"},
-  {"id":"tranquil_boots","name":"Tranquil Boots","cost":900,"phase":"start","counters":[],"counterReasons":{},"defaultReason":"Скорость ротаций и сустейн вне боя"},
-  {"id":"power_treads","name":"Power Treads","cost":1400,"phase":"start","counters":[],"counterReasons":{},"defaultReason":"Переключение атрибутов и скорость атаки"},
-  {"id":"bloodslinger","name":"Bloodslinger","cost":925,"phase":"start","counters":["interrupt"],"counterReasons":{"mobility":"Многоразовая граната на 1200 с 30% замедления (7.42a)"},"defaultReason":"Слот 7.42a: статы, манареген и многоразовая граната"},
-  {"id":"dragon_lance","name":"Dragon Lance","cost":2000,"phase":"start","counters":[],"counterReasons":{},"defaultReason":"Статы и +25 мили-дальности (7.42) с грейдом в Harpoon/Abyssal"},
-  {"id":"blink","name":"Blink Dagger","cost":2250,"phase":"core","counters":["interrupt","instant_disable"],"counterReasons":{"channeling":"Мгновенный прыжок и срыв кастов до BKB","save_mechanic":"Мгновенный врыв в саппорта с сейвом","mobility":"Закрывает мобильных коров до нажатия эскейпа"},"defaultReason":"Ключевой инструмент инициации и темпа"},
-  {"id":"blade_mail","name":"Blade Mail","cost":2100,"phase":"core","counters":["damage_reflect"],"counterReasons":{"phys_crit":"Отражает криты и вынуждает убиваться о себя","phys_sustained":"Наказывает за высокий физ-ДПС в фокусе","magic_burst":"Отражает взрывной магический прокаст"},"defaultReason":"Отражение входящего урона в фокусе"},
-  {"id":"aether_lens","name":"Aether Lens","cost":2100,"phase":"core","counters":[],"counterReasons":{},"defaultReason":"Позиционка из тумана войны и манареген (7.42)"},
-  {"id":"aghanims_shard","name":"Aghanim's Shard","cost":1400,"phase":"core","counters":["strong_dispel"],"counterReasons":{"madness":"Диспел/сейв против контроля и Безумия","hard_lockdown":"Снимает контроль и усиливает ключевую кнопку"},"defaultReason":"Выгодно брать к 15–20 мин (1-й Терзатель даёт рог)"},
-  {"id":"glimmer_cape","name":"Glimmer Cape","cost":2150,"phase":"core","counters":["magic_immunity"],"counterReasons":{"magic_burst":"Маг-барьер и невидимость против прокаста","madness":"Спасает цель от фокуса под Безумием"},"defaultReason":"Сейв союзника и защита от магического берста"},
-  {"id":"force_staff","name":"Force Staff","cost":2200,"phase":"core","counters":["strong_dispel"],"counterReasons":{"hard_lockdown":"Разрывает дистанцию и выводит из арены/привязки","mobility":"Позиционный сейв с грейдом в Caduceus"},"defaultReason":"Мобильность и выход из привязок"},
-  {"id":"crimson_guard","name":"Crimson Guard","cost":3725,"phase":"core","counters":["armor_block"],"counterReasons":{"illusions":"Сильно режет урон иллюзий (+Buckler Aura в 7.42)","phys_sustained":"Командный блок физ-урона"},"defaultReason":"Командный блок физического урона"},
-  {"id":"pipe","name":"Pipe of Insight","cost":3725,"phase":"core","counters":["magic_immunity"],"counterReasons":{"magic_burst":"Командный барьер против AoE-магии"},"defaultReason":"Аура и барьер сопротивления магии"},
-  {"id":"ristuls_devotion","name":"Ristul's Devotion","cost":3800,"phase":"core","counters":["armor_block"],"counterReasons":{"phys_sustained":"Слот 7.42: +18% урона, +20% физ и +18% маг вампиризма"},"defaultReason":"Слот 7.42: командная аура вампиризма и брони"},
-  {"id":"spirit_vessel","name":"Spirit Vessel","cost":2725,"phase":"core","counters":["anti_heal"],"counterReasons":{"high_heal":"Режет лечение и регенерацию в мидгейме"},"defaultReason":"Антихил и урон по плотным целям"},
-  {"id":"desolator","name":"Desolator","cost":3500,"phase":"core","counters":["armor_shred"],"counterReasons":{"high_armor":"Срезает броню (усиливается Item Potency 7.42)"},"defaultReason":"Мощный срез брони и быстрый снос строений"},
-  {"id":"harpoon","name":"Harpoon","cost":4700,"phase":"core","counters":["instant_disable"],"counterReasons":{"mobility":"Притягивает мобильную цель и стакает пассивку"},"defaultReason":"Сближение через Dragon Lance (7.42) и двойная тычка"},
-  {"id":"manta","name":"Manta Style","cost":4550,"phase":"core","counters":["strong_dispel"],"counterReasons":{"hard_lockdown":"Сбрасывает сайленсы/руты; копии имеют 35% Item Potency","madness":"Сбивает фокус и диспелит дебаффы"},"defaultReason":"Диспел, сплитпуш и иллюзии с 35% Item Potency"},
-  {"id":"mjollnir","name":"Mjollnir","cost":5500,"phase":"core","counters":["aoe_clear","true_strike"],"counterReasons":{"illusions":"Стирает иллюзии молниями сквозь уклонение","evasion":"Проки молний игнорируют промахи"},"defaultReason":"Скорость атаки, клив и молнии с True Strike"},
-  {"id":"kaya_and_sange","name":"Kaya and Sange","cost":4000,"phase":"core","counters":["magic_immunity"],"counterReasons":{"hard_lockdown":"Плотность, усиление маны и маг-урона (4000 в 7.42)"},"defaultReason":"Универсальный мидгейм-слот на урон и выживаемость"},
-  {"id":"bkb","iconSlug":"black_king_bar","name":"Black King Bar","cost":4050,"phase":"late","counters":["magic_immunity","strong_dispel"],"counterReasons":{"magic_burst":"Защита от контроля и взрывного маг-урона","hard_lockdown":"Позволяет реализовать кнопки без сбития","madness":"Блокирует накопление Безумия и контроль Bex & Bogg"},"defaultReason":"Невосприимчивость к эффектам в решающих драках"},
-  {"id":"shivas_guard","name":"Shiva's Guard","cost":4500,"phase":"late","counters":["anti_heal","armor_block","aoe_clear"],"counterReasons":{"high_heal":"Режет лечение и реген врага в радиусе драки","phys_crit":"Снижает скорость атаки и даёт 15 брони","illusions":"Чистит копии и снижает их ДПС"},"defaultReason":"Броня, антихил и усиление маг-урона по области"},
-  {"id":"caduceus","name":"Caduceus","cost":5400,"phase":"late","counters":["strong_dispel"],"counterReasons":{"hard_lockdown":"Слот 7.42: Force + 200 хила/ускорение союзнику или 175 урона врагу"},"defaultReason":"Слот 7.42: сейв + усиление направленных скиллов"},
-  {"id":"skypiercer","name":"Skypiercer","cost":6000,"phase":"late","counters":["disarm","armor_block"],"counterReasons":{"phys_crit":"Слот 7.42: обезоруживание с КД x2.25 быстрее вблизи врага","phys_sustained":"Выключает правый клик керри каждые ~6.7 сек в драке"},"defaultReason":"Слот 7.42: элитное обезоруживание для фронтлайнера"},
-  {"id":"starforge","name":"Starforge","cost":6000,"phase":"late","counters":["aoe_clear"],"counterReasons":{"illusions":"Слот 7.42: массовый поджог Celestial Flare после контроля"},"defaultReason":"Слот 7.42: 60 DPS после каждого контроля + статы"},
-  {"id":"sabatons_of_mordiggian","name":"Sabatons of Mordiggian","cost":5950,"phase":"late","counters":["armor_block"],"counterReasons":{"phys_sustained":"Слот 7.42: Армлет + Phase Boots в одном слоте для лейта"},"defaultReason":"Слот 7.42: экономия слота + до 40% сопр. замедлениям"},
-  {"id":"ethereal_blade","name":"Ethereal Blade","cost":5375,"phase":"late","counters":["disarm"],"counterReasons":{"phys_crit":"Астрал против физ-керри и дублирование урона под Soulbind"},"defaultReason":"Защита от физ-урона и усиление магического прокаста"},
-  {"id":"sheepstick","name":"Scythe of Vyse","cost":5200,"phase":"late","counters":["instant_disable","interrupt"],"counterReasons":{"mobility":"Мгновенный хекс до нажатия BKB или эскейпа","save_mechanic":"Выключает саппорта с сейвом до реакции"},"defaultReason":"Мгновенный жёсткий контроль ключевой цели"},
-  {"id":"aghanims_scepter","iconSlug":"ultimate_scepter","name":"Aghanim's Scepter","cost":4200,"phase":"late","counters":["aoe_clear","save_pierce"],"counterReasons":{"phys_sustained":"Мощное усиление способностей в 7.42a"},"defaultReason":"Ключевое усиление ультимейта/способностей в 7.42a"},
-  {"id":"monkey_king_bar","name":"Monkey King Bar","cost":5000,"phase":"late","counters":["true_strike"],"counterReasons":{"evasion":"Стабильно пробивает уклонение (Blur / Eelskin / Butterfly)"},"defaultReason":"Пробитие уклонения и проки маг-урона"},
-  {"id":"silver_edge","name":"Silver Edge","cost":5450,"phase":"late","counters":["break"],"counterReasons":{"passive_dependent":"Отключает ключевые пассивки врага через Break","evasion":"Выключает пассивное уклонение"},"defaultReason":"Накладывает Break и даёт инициацию"},
-  {"id":"nullifier","name":"Nullifier","cost":4375,"phase":"late","counters":["save_pierce"],"counterReasons":{"save_mechanic":"Постоянно развеивает Ghost, Glimmer, Force и Aeon Disk"},"defaultReason":"Снимает все защитные баффы с цели"},
-  {"id":"abyssal_blade","name":"Abyssal Blade","cost":6150,"phase":"late","counters":["instant_disable","interrupt"],"counterReasons":{"mobility":"Мгновенный стан сквозь BKB (+25 дальности в 7.42)"},"defaultReason":"Контроль сквозь BKB и плотность"},
-  {"id":"skadi","name":"Eye of Skadi","cost":5300,"phase":"late","counters":["anti_heal"],"counterReasons":{"high_heal":"Режет лечение и скорость атаки сквозь BKB (работает на иллюзиях)"},"defaultReason":"Антихил сквозь BKB и +32 ко всем атрибутам (7.42a)"},
-  {"id":"lotus_orb","name":"Lotus Orb","cost":3850,"phase":"late","counters":["strong_dispel"],"counterReasons":{"hard_lockdown":"Снимает дебаффы и отражает направленные скиллы","madness":"Развеивает контроль и защищает от фокуса"},"defaultReason":"Развеивание и отражение направленных умений"},
-  {"id":"octarine_core","name":"Octarine Core","cost":5100,"phase":"late","counters":[],"counterReasons":{},"defaultReason":"Снижение КД на 20% и большой запас ХП/маны"},
-  {"id":"bloodthorn","name":"Bloodthorn","cost":6250,"phase":"late","counters":["true_strike","instant_disable"],"counterReasons":{"mobility":"Сайленс и пробитие уклонения по мобильной цели","evasion":"True Strike по цели под сайленсом"},"defaultReason":"Сайленс и высокий берст по одиночной цели"}
+  {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "cost": 1700,
+    "phase": "start",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_crit": "Срезает ранний физ-урон и криты на линии",
+      "phys_sustained": "Срезает урон тычек на линии",
+      "illusions": "Почти полностью гасит урон ранних иллюзий"
+    },
+    "defaultReason": "Плотность и размен на линии"
+  },
+  {
+    "id": "phase_boots",
+    "name": "Phase Boots",
+    "cost": 1450,
+    "phase": "start",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_crit": "Броня против критов и выход из замедлений",
+      "phys_sustained": "Броня и мобильность в разменах"
+    },
+    "defaultReason": "Броня, +15 урона и прохождение сквозь крипов"
+  },
+  {
+    "id": "arcane_boots",
+    "name": "Arcane Boots",
+    "cost": 1400,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Стабильный манапул для спама кнопками (+150 маны в 7.42)"
+  },
+  {
+    "id": "tranquil_boots",
+    "name": "Tranquil Boots",
+    "cost": 900,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Скорость ротаций и сустейн вне боя"
+  },
+  {
+    "id": "power_treads",
+    "name": "Power Treads",
+    "cost": 1400,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Переключение атрибутов и скорость атаки"
+  },
+  {
+    "id": "bloodslinger",
+    "name": "Bloodslinger",
+    "cost": 925,
+    "phase": "start",
+    "counters": [
+      "interrupt"
+    ],
+    "counterReasons": {
+      "mobility": "Многоразовая граната на 1200 с 30% замедления (7.42a)"
+    },
+    "defaultReason": "Слот 7.42a: статы, манареген и многоразовая граната"
+  },
+  {
+    "id": "dragon_lance",
+    "name": "Dragon Lance",
+    "cost": 2000,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Статы и +25 мили-дальности (7.42) с грейдом в Harpoon/Abyssal"
+  },
+  {
+    "id": "blink",
+    "name": "Blink Dagger",
+    "cost": 2250,
+    "phase": "core",
+    "counters": [
+      "interrupt",
+      "instant_disable"
+    ],
+    "counterReasons": {
+      "channeling": "Мгновенный прыжок и срыв кастов до BKB",
+      "save_mechanic": "Мгновенный врыв в саппорта с сейвом",
+      "mobility": "Закрывает мобильных коров до нажатия эскейпа"
+    },
+    "defaultReason": "Ключевой инструмент инициации и темпа"
+  },
+  {
+    "id": "blade_mail",
+    "name": "Blade Mail",
+    "cost": 2100,
+    "phase": "core",
+    "counters": [
+      "damage_reflect"
+    ],
+    "counterReasons": {
+      "phys_crit": "Отражает криты и вынуждает убиваться о себя",
+      "phys_sustained": "Наказывает за высокий физ-ДПС в фокусе",
+      "magic_burst": "Отражает взрывной магический прокаст"
+    },
+    "defaultReason": "Отражение входящего урона в фокусе"
+  },
+  {
+    "id": "aether_lens",
+    "name": "Aether Lens",
+    "cost": 2100,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Позиционка из тумана войны и манареген (7.42)"
+  },
+  {
+    "id": "aghanims_shard",
+    "name": "Aghanim's Shard",
+    "cost": 1400,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "madness": "Диспел/сейв против контроля и Безумия",
+      "hard_lockdown": "Снимает контроль и усиливает ключевую кнопку"
+    },
+    "defaultReason": "Выгодно брать к 15–20 мин (1-й Терзатель даёт рог)"
+  },
+  {
+    "id": "glimmer_cape",
+    "name": "Glimmer Cape",
+    "cost": 2150,
+    "phase": "core",
+    "counters": [
+      "magic_immunity"
+    ],
+    "counterReasons": {
+      "magic_burst": "Маг-барьер и невидимость против прокаста",
+      "madness": "Спасает цель от фокуса под Безумием"
+    },
+    "defaultReason": "Сейв союзника и защита от магического берста"
+  },
+  {
+    "id": "force_staff",
+    "name": "Force Staff",
+    "cost": 2200,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Разрывает дистанцию и выводит из арены/привязки",
+      "mobility": "Позиционный сейв с грейдом в Caduceus"
+    },
+    "defaultReason": "Мобильность и выход из привязок"
+  },
+  {
+    "id": "crimson_guard",
+    "name": "Crimson Guard",
+    "cost": 3725,
+    "phase": "core",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "illusions": "Сильно режет урон иллюзий (+Buckler Aura в 7.42)",
+      "phys_sustained": "Командный блок физ-урона"
+    },
+    "defaultReason": "Командный блок физического урона"
+  },
+  {
+    "id": "pipe",
+    "name": "Pipe of Insight",
+    "cost": 3725,
+    "phase": "core",
+    "counters": [
+      "magic_immunity"
+    ],
+    "counterReasons": {
+      "magic_burst": "Командный барьер против AoE-магии"
+    },
+    "defaultReason": "Аура и барьер сопротивления магии"
+  },
+  {
+    "id": "ristuls_devotion",
+    "name": "Ristul's Devotion",
+    "cost": 3800,
+    "phase": "core",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Слот 7.42: +18% урона, +20% физ и +18% маг вампиризма"
+    },
+    "defaultReason": "Слот 7.42: командная аура вампиризма и брони"
+  },
+  {
+    "id": "spirit_vessel",
+    "name": "Spirit Vessel",
+    "cost": 2725,
+    "phase": "core",
+    "counters": [
+      "anti_heal"
+    ],
+    "counterReasons": {
+      "high_heal": "Режет лечение и регенерацию в мидгейме"
+    },
+    "defaultReason": "Антихил и урон по плотным целям"
+  },
+  {
+    "id": "desolator",
+    "name": "Desolator",
+    "cost": 3500,
+    "phase": "core",
+    "counters": [
+      "armor_shred"
+    ],
+    "counterReasons": {
+      "high_armor": "Срезает броню (усиливается Item Potency 7.42)"
+    },
+    "defaultReason": "Мощный срез брони и быстрый снос строений"
+  },
+  {
+    "id": "harpoon",
+    "name": "Harpoon",
+    "cost": 4700,
+    "phase": "core",
+    "counters": [
+      "instant_disable"
+    ],
+    "counterReasons": {
+      "mobility": "Притягивает мобильную цель и стакает пассивку"
+    },
+    "defaultReason": "Сближение через Dragon Lance (7.42) и двойная тычка"
+  },
+  {
+    "id": "manta",
+    "name": "Manta Style",
+    "cost": 4550,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Сбрасывает сайленсы/руты; копии имеют 35% Item Potency",
+      "madness": "Сбивает фокус и диспелит дебаффы"
+    },
+    "defaultReason": "Диспел, сплитпуш и иллюзии с 35% Item Potency"
+  },
+  {
+    "id": "mjollnir",
+    "name": "Mjollnir",
+    "cost": 5500,
+    "phase": "core",
+    "counters": [
+      "aoe_clear",
+      "true_strike"
+    ],
+    "counterReasons": {
+      "illusions": "Стирает иллюзии молниями сквозь уклонение",
+      "evasion": "Проки молний игнорируют промахи"
+    },
+    "defaultReason": "Скорость атаки, клив и молнии с True Strike"
+  },
+  {
+    "id": "kaya_and_sange",
+    "name": "Kaya and Sange",
+    "cost": 4000,
+    "phase": "core",
+    "counters": [
+      "magic_immunity"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Плотность, усиление маны и маг-урона (4000 в 7.42)"
+    },
+    "defaultReason": "Универсальный мидгейм-слот на урон и выживаемость"
+  },
+  {
+    "id": "bkb",
+    "iconSlug": "black_king_bar",
+    "name": "Black King Bar",
+    "cost": 4050,
+    "phase": "late",
+    "counters": [
+      "magic_immunity",
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "magic_burst": "Защита от контроля и взрывного маг-урона",
+      "hard_lockdown": "Позволяет реализовать кнопки без сбития",
+      "madness": "Блокирует накопление Безумия и контроль Bex & Bogg"
+    },
+    "defaultReason": "Невосприимчивость к эффектам в решающих драках"
+  },
+  {
+    "id": "shivas_guard",
+    "name": "Shiva's Guard",
+    "cost": 4500,
+    "phase": "late",
+    "counters": [
+      "anti_heal",
+      "armor_block",
+      "aoe_clear"
+    ],
+    "counterReasons": {
+      "high_heal": "Режет лечение и реген врага в радиусе драки",
+      "phys_crit": "Снижает скорость атаки и даёт 15 брони",
+      "illusions": "Чистит копии и снижает их ДПС"
+    },
+    "defaultReason": "Броня, антихил и усиление маг-урона по области"
+  },
+  {
+    "id": "caduceus",
+    "name": "Caduceus",
+    "cost": 5400,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Слот 7.42: Force + 200 хила/ускорение союзнику или 175 урона врагу"
+    },
+    "defaultReason": "Слот 7.42: сейв + усиление направленных скиллов"
+  },
+  {
+    "id": "skypiercer",
+    "name": "Skypiercer",
+    "cost": 6000,
+    "phase": "late",
+    "counters": [
+      "disarm",
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_crit": "Слот 7.42: обезоруживание с КД x2.25 быстрее вблизи врага",
+      "phys_sustained": "Выключает правый клик керри каждые ~6.7 сек в драке"
+    },
+    "defaultReason": "Слот 7.42: элитное обезоруживание для фронтлайнера"
+  },
+  {
+    "id": "starforge",
+    "name": "Starforge",
+    "cost": 6000,
+    "phase": "late",
+    "counters": [
+      "aoe_clear"
+    ],
+    "counterReasons": {
+      "illusions": "Слот 7.42: массовый поджог Celestial Flare после контроля"
+    },
+    "defaultReason": "Слот 7.42: 60 DPS после каждого контроля + статы"
+  },
+  {
+    "id": "sabatons_of_mordiggian",
+    "name": "Sabatons of Mordiggian",
+    "cost": 5950,
+    "phase": "late",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Слот 7.42: Армлет + Phase Boots в одном слоте для лейта"
+    },
+    "defaultReason": "Слот 7.42: экономия слота + до 40% сопр. замедлениям"
+  },
+  {
+    "id": "ethereal_blade",
+    "name": "Ethereal Blade",
+    "cost": 5375,
+    "phase": "late",
+    "counters": [
+      "disarm"
+    ],
+    "counterReasons": {
+      "phys_crit": "Астрал против физ-керри и дублирование урона под Soulbind"
+    },
+    "defaultReason": "Защита от физ-урона и усиление магического прокаста"
+  },
+  {
+    "id": "sheepstick",
+    "name": "Scythe of Vyse",
+    "cost": 5200,
+    "phase": "late",
+    "counters": [
+      "instant_disable",
+      "interrupt"
+    ],
+    "counterReasons": {
+      "mobility": "Мгновенный хекс до нажатия BKB или эскейпа",
+      "save_mechanic": "Выключает саппорта с сейвом до реакции"
+    },
+    "defaultReason": "Мгновенный жёсткий контроль ключевой цели"
+  },
+  {
+    "id": "aghanims_scepter",
+    "iconSlug": "ultimate_scepter",
+    "name": "Aghanim's Scepter",
+    "cost": 4200,
+    "phase": "late",
+    "counters": [
+      "aoe_clear",
+      "save_pierce"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Мощное усиление способностей в 7.42a"
+    },
+    "defaultReason": "Ключевое усиление ультимейта/способностей в 7.42a"
+  },
+  {
+    "id": "monkey_king_bar",
+    "name": "Monkey King Bar",
+    "cost": 5000,
+    "phase": "late",
+    "counters": [
+      "true_strike"
+    ],
+    "counterReasons": {
+      "evasion": "Стабильно пробивает уклонение (Blur / Eelskin / Butterfly)"
+    },
+    "defaultReason": "Пробитие уклонения и проки маг-урона"
+  },
+  {
+    "id": "silver_edge",
+    "name": "Silver Edge",
+    "cost": 5450,
+    "phase": "late",
+    "counters": [
+      "break"
+    ],
+    "counterReasons": {
+      "passive_dependent": "Отключает ключевые пассивки врага через Break",
+      "evasion": "Выключает пассивное уклонение"
+    },
+    "defaultReason": "Накладывает Break и даёт инициацию"
+  },
+  {
+    "id": "nullifier",
+    "name": "Nullifier",
+    "cost": 4375,
+    "phase": "late",
+    "counters": [
+      "save_pierce"
+    ],
+    "counterReasons": {
+      "save_mechanic": "Постоянно развеивает Ghost, Glimmer, Force и Aeon Disk"
+    },
+    "defaultReason": "Снимает все защитные баффы с цели"
+  },
+  {
+    "id": "abyssal_blade",
+    "name": "Abyssal Blade",
+    "cost": 6150,
+    "phase": "late",
+    "counters": [
+      "instant_disable",
+      "interrupt"
+    ],
+    "counterReasons": {
+      "mobility": "Мгновенный стан сквозь BKB (+25 дальности в 7.42)"
+    },
+    "defaultReason": "Контроль сквозь BKB и плотность"
+  },
+  {
+    "id": "skadi",
+    "name": "Eye of Skadi",
+    "cost": 5300,
+    "phase": "late",
+    "counters": [
+      "anti_heal"
+    ],
+    "counterReasons": {
+      "high_heal": "Режет лечение и скорость атаки сквозь BKB (работает на иллюзиях)"
+    },
+    "defaultReason": "Антихил сквозь BKB и +32 ко всем атрибутам (7.42a)"
+  },
+  {
+    "id": "lotus_orb",
+    "name": "Lotus Orb",
+    "cost": 3850,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Снимает дебаффы и отражает направленные скиллы",
+      "madness": "Развеивает контроль и защищает от фокуса"
+    },
+    "defaultReason": "Развеивание и отражение направленных умений"
+  },
+  {
+    "id": "octarine_core",
+    "name": "Octarine Core",
+    "cost": 5100,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Снижение КД на 20% и большой запас ХП/маны"
+  },
+  {
+    "id": "bloodthorn",
+    "name": "Bloodthorn",
+    "cost": 6250,
+    "phase": "late",
+    "counters": [
+      "true_strike",
+      "instant_disable"
+    ],
+    "counterReasons": {
+      "mobility": "Сайленс и пробитие уклонения по мобильной цели",
+      "evasion": "True Strike по цели под сайленсом"
+    },
+    "defaultReason": "Сайленс и высокий берст по одиночной цели"
+  },
+  {
+    "id": "wraith_band",
+    "name": "Wraith Band",
+    "cost": 505,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Броня и скорость атаки на линии"
+  },
+  {
+    "id": "bfury",
+    "name": "Battle Fury",
+    "cost": 3900,
+    "phase": "core",
+    "counters": [
+      "aoe_clear"
+    ],
+    "counterReasons": {
+      "illusions": "Сплеш ускоряет зачистку копий и саммонов"
+    },
+    "defaultReason": "Быстрый фарм и сплеш против иллюзий/саммонов"
+  },
+  {
+    "id": "yasha",
+    "name": "Yasha",
+    "cost": 2000,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Скорость фарма, атаки и бега"
+  },
+  {
+    "id": "eagle",
+    "name": "Eaglesong",
+    "cost": 2800,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "pers",
+    "name": "Perseverance",
+    "cost": 1400,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "cost": 5000,
+    "phase": "late",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Даёт уклонение и броню против физ-тычек"
+    },
+    "defaultReason": "Скорость атаки, ловкость и 30% уклонения"
+  },
+  {
+    "id": "basher",
+    "name": "Skull Basher",
+    "cost": 2875,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "diffusal_blade",
+    "name": "Diffusal Blade",
+    "cost": 2500,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Выжигание маны и замедление (работает на иллюзиях)"
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost Scepter",
+    "cost": 1500,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "travel_boots",
+    "name": "Boots of Travel",
+    "cost": 2500,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Глобальная мобильность и сплитпуш"
+  },
+  {
+    "id": "pavise",
+    "name": "Pavise",
+    "cost": 1250,
+    "phase": "start",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Поглощает ранний физ-урон"
+    },
+    "defaultReason": "Физ-барьер союзнику на линии"
+  },
+  {
+    "id": "solar_crest",
+    "name": "Solar Crest",
+    "cost": 2575,
+    "phase": "core",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {
+      "phys_sustained": "Поглощает физ-урон на ключевом коре"
+    },
+    "defaultReason": "Барьер, броня и скорость атаки союзнику"
+  },
+  {
+    "id": "invis_sword",
+    "name": "Shadow Blade",
+    "cost": 3250,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Инициация и выход через невидимость"
+  },
+  {
+    "id": "aeon_disk",
+    "name": "Aeon Disk",
+    "cost": 3000,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "magic_burst": "Спасает от ваншота за прокаст",
+      "hard_lockdown": "Развеивает контроль при просадке ХП"
+    },
+    "defaultReason": "Сейв от мгновенного берста с диспелом"
+  },
+  {
+    "id": "refresher",
+    "name": "Refresher Orb",
+    "cost": 5000,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Повтор ключевых ультимейтов и BKB"
+  },
+  {
+    "id": "maelstrom",
+    "name": "Maelstrom",
+    "cost": 2950,
+    "phase": "core",
+    "counters": [
+      "aoe_clear"
+    ],
+    "counterReasons": {
+      "illusions": "Молнии пробивают копии и саммоны"
+    },
+    "defaultReason": "Ускорение фарма и зачистка пачек"
+  },
+  {
+    "id": "sange",
+    "name": "Sange",
+    "cost": 2000,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Базовая плотность и усиление хила"
+  },
+  {
+    "id": "urn_of_shadows",
+    "name": "Urn of Shadows",
+    "cost": 875,
+    "phase": "start",
+    "counters": [
+      "anti_heal"
+    ],
+    "counterReasons": {
+      "high_heal": "Переходит в Spirit Vessel против хила"
+    },
+    "defaultReason": "Заряды на добор урона или хил"
+  },
+  {
+    "id": "essence_distiller",
+    "name": "Essence Distiller",
+    "cost": 1775,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "cyclone",
+    "name": "Eul's Scepter of Divinity",
+    "cost": 2600,
+    "phase": "core",
+    "counters": [
+      "interrupt",
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "channeling": "Сбивает прерываемый каст",
+      "hard_lockdown": "Снимает дебаффы и выигрывает время"
+    },
+    "defaultReason": "Диспел, срыв каста и сейв в воздухе"
+  },
+  {
+    "id": "consecrated_wraps",
+    "name": "Consecrated Wraps",
+    "cost": 2600,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "mekansm",
+    "name": "Mekansm",
+    "cost": 1775,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Ранний командный хил под пуш"
+  },
+  {
+    "id": "rod_of_atos",
+    "name": "Rod of Atos",
+    "cost": 2250,
+    "phase": "core",
+    "counters": [
+      "instant_disable"
+    ],
+    "counterReasons": {
+      "mobility": "Фиксирует цель до нажатия эскейпа"
+    },
+    "defaultReason": "Дистанционный рут против мобильных целей"
+  },
+  {
+    "id": "guardian_greaves",
+    "name": "Guardian Greaves",
+    "cost": 4350,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Снимает дебаффы с владельца и хилит команду"
+    },
+    "defaultReason": "Командный хил, мана и диспел"
+  },
+  {
+    "id": "vladmir",
+    "name": "Vladmir's Offering",
+    "cost": 2200,
+    "phase": "core",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {},
+    "defaultReason": "Аура вампиризма и урона команде"
+  },
+  {
+    "id": "specialists_array",
+    "name": "Specialist's Array",
+    "cost": 2550,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "hydras_breath",
+    "name": "Hydra's Breath",
+    "cost": 5900,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "satanic",
+    "name": "Satanic",
+    "cost": 5050,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Сбрасывает дебаффы и возвращает ХП"
+    },
+    "defaultReason": "Вампиризм и снятие дебаффов в затяжной драке"
+  },
+  {
+    "id": "lesser_crit",
+    "name": "Crystalys",
+    "cost": 2000,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "orchid",
+    "name": "Orchid Malevolence",
+    "cost": 3275,
+    "phase": "core",
+    "counters": [
+      "instant_disable",
+      "interrupt"
+    ],
+    "counterReasons": {
+      "mobility": "Закрывает мобильных героев сайленсом"
+    },
+    "defaultReason": "Сайленс и усиление урона по одиночной цели"
+  },
+  {
+    "id": "oblivion_staff",
+    "name": "Oblivion Staff",
+    "cost": 1625,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "heart",
+    "name": "Heart of Tarrasque",
+    "cost": 5300,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Огромный запас ХП и регенерация"
+  },
+  {
+    "id": "ultimate_scepter_2",
+    "name": "Aghanim's Blessing",
+    "cost": 5800,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "bracer",
+    "name": "Bracer",
+    "cost": 505,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Ранний жир и урон на линии"
+  },
+  {
+    "id": "crellas_crozier",
+    "name": "Crella's Crozier",
+    "cost": 4800,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "sange_and_yasha",
+    "name": "Sange and Yasha",
+    "cost": 4000,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {},
+    "defaultReason": "Плотность, скорость и сопротивление замедлениям"
+  },
+  {
+    "id": "mage_slayer",
+    "name": "Mage Slayer",
+    "cost": 3100,
+    "phase": "core",
+    "counters": [
+      "magic_immunity"
+    ],
+    "counterReasons": {
+      "magic_burst": "Урезает урон прокаста на 40%"
+    },
+    "defaultReason": "Срезает исходящий маг-урон врагов"
+  },
+  {
+    "id": "sphere",
+    "name": "Linken's Sphere",
+    "cost": 4800,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Срывает первую направленную инициацию"
+    },
+    "defaultReason": "Блок ключевых направленных способностей"
+  },
+  {
+    "id": "relic",
+    "name": "Sacred Relic",
+    "cost": 3400,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "bottle",
+    "name": "Bottle",
+    "cost": 675,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Контроль рун и сустейн на миде"
+  },
+  {
+    "id": "ring_of_tarrasque",
+    "name": "Ring of Tarrasque",
+    "cost": 1700,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "armlet",
+    "name": "Armlet of Mordiggian",
+    "cost": 2500,
+    "phase": "core",
+    "counters": [
+      "armor_block"
+    ],
+    "counterReasons": {},
+    "defaultReason": "Дешёвый урон, броня и выживаемость в мидгейме"
+  },
+  {
+    "id": "berserkers_sabatons",
+    "name": "Sabatons of Mordiggian",
+    "cost": 5950,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "witch_blade",
+    "name": "Witch Blade",
+    "cost": 2775,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Броня, скорость атаки и маг-урон с тычек"
+  },
+  {
+    "id": "devastator",
+    "name": "Parasma",
+    "cost": 5975,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "kaya",
+    "name": "Kaya",
+    "cost": 2000,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Базовое усиление заклинаний и маны"
+  },
+  {
+    "id": "mask_of_madness",
+    "name": "Mask of Madness",
+    "cost": 1800,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "echo_sabre",
+    "name": "Echo Sabre",
+    "cost": 2700,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Двойная тычка, манареген и замедление"
+  },
+  {
+    "id": "greater_crit",
+    "name": "Daedalus",
+    "cost": 5200,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Максимальный физ-урон и криты в лейте"
+  },
+  {
+    "id": "swift_blink",
+    "name": "Swift Blink",
+    "cost": 6800,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "ancient_janggo",
+    "name": "Drum of Endurance",
+    "cost": 1625,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "radiance",
+    "name": "Radiance",
+    "cost": 4700,
+    "phase": "late",
+    "counters": [
+      "aoe_clear"
+    ],
+    "counterReasons": {
+      "illusions": "Выжигает иллюзии и снижает их точность"
+    },
+    "defaultReason": "AoE-поджог, фарм и промахи по врагам"
+  },
+  {
+    "id": "yasha_and_kaya",
+    "name": "Yasha and Kaya",
+    "cost": 4000,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Скорость каста, мобильность и маг-урон"
+  },
+  {
+    "id": "dagon",
+    "name": "Dagon",
+    "cost": 3000,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Точечный магический берст"
+  },
+  {
+    "id": "soul_ring",
+    "name": "Soul Ring",
+    "cost": 805,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Бесплатная мана для фарма и разменов"
+  },
+  {
+    "id": "holy_locket",
+    "name": "Holy Locket",
+    "cost": 2250,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "hand_of_midas",
+    "name": "Hand of Midas",
+    "cost": 2200,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Ускорение опыта и золота в жадную игру"
+  },
+  {
+    "id": "dagon_2",
+    "name": "Dagon",
+    "cost": 4100,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "hurricane_pike",
+    "name": "Hurricane Pike",
+    "cost": 4550,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "mobility": "Отталкивает инициатора и сохраняет позицию"
+    },
+    "defaultReason": "Дистанция, статы и разрыв фокуса"
+  },
+  {
+    "id": "assault",
+    "name": "Assault Cuirass",
+    "cost": 5125,
+    "phase": "late",
+    "counters": [
+      "armor_shred",
+      "armor_block"
+    ],
+    "counterReasons": {
+      "high_armor": "Срезает броню и усиливает пуш команды",
+      "phys_sustained": "Добавляет броню союзникам"
+    },
+    "defaultReason": "Командная броня, скорость атаки и срез брони"
+  },
+  {
+    "id": "bloodstone",
+    "name": "Bloodstone",
+    "cost": 4700,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Огромный вампиризм заклинаниями и манапул"
+  },
+  {
+    "id": "null_talisman",
+    "name": "Null Talisman",
+    "cost": 505,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Манареген и статы для спама кнопками"
+  },
+  {
+    "id": "wind_waker",
+    "name": "Wind Waker",
+    "cost": 6800,
+    "phase": "late",
+    "counters": [
+      "strong_dispel",
+      "interrupt"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Вытаскивает себя или союзника из фокуса"
+    },
+    "defaultReason": "Сильный позиционный сейв и перемещение в ветрах"
+  },
+  {
+    "id": "falcon_blade",
+    "name": "Falcon Blade",
+    "cost": 1125,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Урон, ХП и манареген для темпа на линии"
+  },
+  {
+    "id": "veil_of_discord",
+    "name": "Veil of Discord",
+    "cost": 1700,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Ранний маг-амп и броня (переходит в Shiva)"
+  },
+  {
+    "id": "overwhelming_blink",
+    "name": "Overwhelming Blink",
+    "cost": 6800,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "moon_shard",
+    "name": "Moon Shard",
+    "cost": 4000,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "helm_of_the_dominator",
+    "name": "Helm of the Dominator",
+    "cost": 2550,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "gungir",
+    "name": "Gleipnir",
+    "cost": 4650,
+    "phase": "late",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "meteor_hammer",
+    "name": "Meteor Hammer",
+    "cost": 2750,
+    "phase": "core",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "orb_of_corrosion",
+    "name": "Orb of Corrosion",
+    "cost": 880,
+    "phase": "start",
+    "counters": [],
+    "counterReasons": {},
+    "defaultReason": "Популярный слот по статистике OpenDota"
+  },
+  {
+    "id": "disperser",
+    "name": "Disperser",
+    "cost": 6100,
+    "phase": "late",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {
+      "hard_lockdown": "Сбрасывает замедления и сайленсы"
+    },
+    "defaultReason": "Диспел, ускорение и сжигание маны"
+  },
+  {
+    "id": "boots_of_bearing",
+    "name": "Boots of Bearing",
+    "cost": 4225,
+    "phase": "core",
+    "counters": [
+      "strong_dispel"
+    ],
+    "counterReasons": {},
+    "defaultReason": "Командное ускорение и выход из замедлений"
+  },
+  {
+    "id": "heavens_halberd",
+    "name": "Heaven's Halberd",
+    "cost": 2400,
+    "phase": "core",
+    "counters": [
+      "disarm"
+    ],
+    "counterReasons": {
+      "phys_crit": "Выключает физ-атаку вражеского кора"
+    },
+    "defaultReason": "Обезоруживание под грейд в Skypiercer"
+  }
 ]
