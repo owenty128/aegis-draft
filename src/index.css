@@ -22,12 +22,14 @@
 }
 
 .hero-void-stage img {
-  filter: grayscale(100%) contrast(142%) brightness(1.03);
+  image-rendering: auto;
+  filter: grayscale(100%) contrast(118%) brightness(1.05);
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out;
 }
 
 .hero-void-stage:hover img {
-  transform: scale(1.045);
+  transform: scale(1.04);
+  filter: grayscale(70%) contrast(112%) brightness(1.06);
 }
 
 .hero-void-stage::after {
@@ -37,14 +39,14 @@
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 42%, transparent 38%, rgba(2, 3, 4, 0.96) 86%),
-    linear-gradient(180deg, rgba(2, 3, 4, 0.35) 0%, transparent 18%, transparent 62%, rgba(2, 3, 4, 0.98) 98%);
+    radial-gradient(circle at 50% 34%, transparent 48%, rgba(2, 3, 4, 0.88) 92%),
+    linear-gradient(180deg, rgba(2, 3, 4, 0.12) 0%, transparent 16%, transparent 58%, rgba(2, 3, 4, 0.96) 98%);
 }
 
 @keyframes scanSweep {
   0% { transform: translateY(-100%); opacity: 0; }
-  12% { opacity: 0.45; }
-  85% { opacity: 0.25; }
+  12% { opacity: 0.35; }
+  85% { opacity: 0.18; }
   100% { transform: translateY(340%); opacity: 0; }
 }
 
@@ -55,7 +57,7 @@
   height: 44px;
   z-index: 4;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(240, 244, 250, 0.09), transparent);
+  background: linear-gradient(180deg, transparent, rgba(240, 244, 250, 0.07), transparent);
   animation: scanSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
@@ -66,13 +68,13 @@
 }
 
 .scanline-thumb img {
-  filter: grayscale(100%) contrast(155%) brightness(1.05);
+  filter: grayscale(100%) contrast(114%) brightness(1.04);
   transition: filter 180ms ease-out, transform 180ms ease-out;
 }
 
 .scanline-thumb:hover img {
-  filter: grayscale(25%) contrast(120%) brightness(1.08);
-  transform: scale(1.06);
+  filter: grayscale(35%) contrast(108%) brightness(1.06);
+  transform: scale(1.05);
 }
 
 .scanline-thumb::after {
@@ -82,8 +84,8 @@
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    rgba(2, 3, 4, 0.45) 0px,
-    rgba(2, 3, 4, 0.45) 1px,
+    rgba(2, 3, 4, 0.28) 0px,
+    rgba(2, 3, 4, 0.28) 1px,
     transparent 1px,
     transparent 3px
   );

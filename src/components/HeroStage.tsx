@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { HeroRecord, PrimaryAttr, Role } from '../types/dota';
 
 const ATTR_RU: Record<PrimaryAttr, string> = {
@@ -33,21 +33,28 @@ export function HeroStage({
   onLockToDraft,
   canLockToDraft,
 }: HeroStageProps) {
-  const [imgBroken, setImgBroken] = useState(false);
+  const candidates = useMemo(() => {
+    const vertUrl = `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${hero.slug}_vert.jpg`;
+    return [vertUrl, hero.portraitUrl].filter(Boolean);
+  }, [hero.slug, hero.portraitUrl]);
+
+  const [srcIndex, setSrcIndex] = useState(0);
 
   useEffect(() => {
-    setImgBroken(false);
-  }, [hero.portraitUrl]);
+    setSrcIndex(0);
+  }, [hero.slug, hero.portraitUrl]);
+
+  const currentSrc = candidates[srcIndex] ?? null;
 
   return (
     <div className="hero-void-stage h-72 sm:h-80 w-full flex flex-col justify-end p-gutter-md border border-outline-variant/40 crt-enter">
       <div className="hero-scan-beam" />
-      {!imgBroken ? (
+      {currentSrc ? (
         <img
-          src={hero.portraitUrl}
+          src={currentSrc}
           alt={hero.name}
-          onError={() => setImgBroken(true)}
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          onError={() => setSrcIndex((i) => i + 1)}
+          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center bg-surface-dim">
