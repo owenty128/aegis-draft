@@ -109,7 +109,7 @@
     ],
     "profileLabel": "Инициатор • Стан",
     "powerSpike": "14–28 мин",
-    "baseWinrate": 46.2,
+    "baseWinrate": 46.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png?",
     "draftNeedsProvided": [
       "stun",
@@ -317,7 +317,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 52.5,
+    "baseWinrate": 52.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bloodseeker.png?",
     "draftNeedsProvided": [
       "stun"
@@ -973,7 +973,7 @@
     ],
     "profileLabel": "Темп • Минус броня",
     "powerSpike": "14–30 мин",
-    "baseWinrate": 46.8,
+    "baseWinrate": 46.9,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png?",
     "draftNeedsProvided": [
       "waveclear",
@@ -2145,7 +2145,7 @@
     ],
     "profileLabel": "Carry • Support",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 51.3,
+    "baseWinrate": 51.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kunkka.png?",
     "draftNeedsProvided": [
       "stun"
@@ -2632,7 +2632,7 @@
     ],
     "profileLabel": "Initiator • Durable",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 47.7,
+    "baseWinrate": 47.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png?",
     "draftNeedsProvided": [
       "stun"
@@ -4197,7 +4197,7 @@
     ],
     "profileLabel": "Nuker • Pusher",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 48.9,
+    "baseWinrate": 48.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pugna.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -5288,7 +5288,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 53.3,
+    "baseWinrate": 53.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/clinkz.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -6871,7 +6871,7 @@
     ],
     "profileLabel": "Carry • Nuker",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 45.8,
+    "baseWinrate": 45.9,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/gyrocopter.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7782,7 +7782,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 51.3,
+    "baseWinrate": 51.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/chaos_knight.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7984,7 +7984,7 @@
     ],
     "profileLabel": "Support • Initiator",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 45.7,
+    "baseWinrate": 45.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/treant.png?",
     "draftNeedsProvided": [
       "stun"
@@ -10009,19 +10009,29 @@
     "name": "Elder Titan",
     "attr": "str",
     "roles": [
-      3
+      3,
+      4,
+      5
     ],
-    "profileLabel": "Initiator • Disabler",
-    "powerSpike": "12–28 мин",
+    "profileLabel": "Срез базовой брони • Аура",
+    "powerSpike": "16–38 мин",
     "baseWinrate": 53.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/elder_titan.png?",
     "draftNeedsProvided": [
-      "stun"
+      "stun",
+      "frontline",
+      "waveclear"
     ],
     "threats": [
+      "high_armor",
+      "hard_lockdown",
       "magic_burst"
     ],
-    "innateCounters": [],
+    "innateCounters": [
+      "armor_shred",
+      "aoe_clear",
+      "interrupt"
+    ],
     "probableBuilds": [
       {
         "id": "elder_titan_meta",
@@ -10308,7 +10318,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 50.3,
+    "baseWinrate": 50.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ember_spirit.png?",
     "draftNeedsProvided": [
       "stun"
@@ -10407,7 +10417,7 @@
     ],
     "profileLabel": "Nuker • Escape",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 48.1,
+    "baseWinrate": 48,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earth_spirit.png?",
     "draftNeedsProvided": [
       "stun"
