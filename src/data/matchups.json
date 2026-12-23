@@ -1,0 +1,42 @@
+{
+  "edges": [
+    {"heroSlug":"axe","vsSlug":"phantom_assassin","advantage":6.2,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Call + Blade Mail наказывает за криты и игнорирует Blur"},
+    {"heroSlug":"axe","vsSlug":"dazzle","advantage":5.8,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Culling Blade мгновенно пробивает Shallow Grave"},
+    {"heroSlug":"axe","vsSlug":"nevermore","advantage":4.1,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Blink + Call срывает каст Requiem до нажатия BKB"},
+    {"heroSlug":"axe","vsSlug":"mars","advantage":1.4,"verdictBadge":"КОМФОРТ","reason":"Комфортно разменивается в Арене за счёт Counter Helix"},
+    {"heroSlug":"axe","vsSlug":"naga_siren","advantage":5.5,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Counter Helix мгновенно стирает иллюзии Наги"},
+    {"heroSlug":"centaur","vsSlug":"phantom_assassin","advantage":4.4,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Retaliate и высокий запас брони ломают темп PA"},
+    {"heroSlug":"centaur","vsSlug":"mars","advantage":3.6,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Stampede выводит команду из-под фокуса Арены"},
+    {"heroSlug":"centaur","vsSlug":"nevermore","advantage":3.2,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Мгновенный Blink + Stomp наказывает SF без эскейпа"},
+    {"heroSlug":"legion_commander","vsSlug":"phantom_assassin","advantage":4.8,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Duel + Blade Mail стирает PA сквозь уклонение"},
+    {"heroSlug":"legion_commander","vsSlug":"nevermore","advantage":3.5,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Лёгкие дуэли по тонкому SF в мидгейме"},
+    {"heroSlug":"legion_commander","vsSlug":"hoodwink","advantage":3.2,"verdictBadge":"КОМФОРТ","reason":"Press the Attack снимает Bushwhack, а Duel ловит в деревьях"},
+    {"heroSlug":"legion_commander","vsSlug":"bex","advantage":4.1,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Сильный диспел снимает Безумие, а Duel сбивает ульт"},
+    {"heroSlug":"primal_beast","vsSlug":"dazzle","advantage":3.9,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Мгновенно добирается до Dazzle в тылу через Onslaught"},
+    {"heroSlug":"primal_beast","vsSlug":"nevermore","advantage":3.4,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Pulverize сбивает каст Requiem и ломает позиционку"},
+    {"heroSlug":"primal_beast","vsSlug":"bex","advantage":4.2,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"BKB + Pulverize срывает 1-секундный каст The Howling Mass"},
+    {"heroSlug":"slardar","vsSlug":"phantom_assassin","advantage":3.1,"verdictBadge":"КОМФОРТ","reason":"Corrosive Haze срезает броню и не даёт уйти в Blur"},
+    {"heroSlug":"slardar","vsSlug":"riki","advantage":5.6,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"True Sight с ульты полностью выключает инвиз Riki"},
+    {"heroSlug":"slardar","vsSlug":"mars","advantage":2.2,"verdictBadge":"КОМФОРТ","reason":"Пробивает фронтлайн и навязывает драку в упор"},
+    {"heroSlug":"grimstroke","vsSlug":"naga_siren","advantage":5.2,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Векторный Stroke of Fate разгоняет урон об каждую иллюзию"},
+    {"heroSlug":"grimstroke","vsSlug":"phantom_assassin","advantage":3.8,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Dark Portrait (50% Item Potency в 7.42) создаёт копию PA"},
+    {"heroSlug":"grimstroke","vsSlug":"necrolyte","advantage":3.4,"verdictBadge":"КОМФОРТ","reason":"Soulbind и Phantom's Embrace выключают каст и хил"},
+    {"heroSlug":"abaddon","vsSlug":"bex","advantage":5.4,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Aphotic Shield и Borrowed Time снимают стаки Безумия"},
+    {"heroSlug":"abaddon","vsSlug":"dazzle","advantage":3.5,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Withering Mist режет отхил, а Аганим пробивает заднюю линию"},
+    {"heroSlug":"abaddon","vsSlug":"hoodwink","advantage":3.8,"verdictBadge":"КОМФОРТ","reason":"Aphotic Shield мгновенно сбрасывает Bushwhack"},
+    {"heroSlug":"void_spirit","vsSlug":"dazzle","advantage":4.0,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Astral Step (125% Potency) долетает до Dazzle за спинами"},
+    {"heroSlug":"void_spirit","vsSlug":"drow_ranger","advantage":5.1,"verdictBadge":"СИЛЬНЫЙ КОНТР","reason":"Мгновенно сокращает дистанцию и выключает Marksmanship"},
+    {"heroSlug":"void_spirit","vsSlug":"nevermore","advantage":3.2,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Dissimilate полностью уворачивается от Requiem"},
+    {"heroSlug":"bex","vsSlug":"dazzle","advantage":2.9,"verdictBadge":"ТЕМП-ПЛЮС","reason":"Eldritch Grasp стягивает Dazzle с кором под Безумие"}
+  ],
+  "synergies": {
+    "axe": {"puck": 3.2, "earthshaker": 2.4, "jakiro": 2.1, "grimstroke": 3.0},
+    "centaur": {"puck": 2.6, "zuus": 3.4, "drow_ranger": 2.5},
+    "legion_commander": {"zuus": 4.1, "puck": 2.2, "grimstroke": 3.3, "riki": 3.1},
+    "primal_beast": {"grimstroke": 3.8, "zuus": 3.1, "puck": 2.5},
+    "grimstroke": {"necrolyte": 4.2, "riki": 3.5, "primal_beast": 3.8, "legion_commander": 3.3},
+    "abaddon": {"drow_ranger": 3.9, "puck": 2.0},
+    "void_spirit": {"grimstroke": 2.9, "earthshaker": 2.4},
+    "crystal_maiden": {"juggernaut": 3.4, "puck": 2.2}
+  }
+}

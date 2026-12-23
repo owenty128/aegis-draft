@@ -1,0 +1,73 @@
+import forms from '@tailwindcss/forms';
+import containerQueries from '@tailwindcss/container-queries';
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#F0F4FA',
+        'on-primary': '#050608',
+        secondary: '#9EC5FF',
+        tertiary: '#FFB86B',
+        error: '#FF8A98',
+        background: '#050608',
+        'on-background': '#F0F4FA',
+        surface: '#050608',
+        'surface-dim': '#020304',
+        'surface-bright': '#262E3A',
+        'surface-container-lowest': '#020304',
+        'surface-container-low': '#0B0D11',
+        'surface-container': '#101318',
+        'surface-container-high': '#171B22',
+        'surface-container-highest': '#1E242D',
+        'on-surface': '#F0F4FA',
+        'on-surface-variant': '#9BA5B4',
+        outline: '#5E6877',
+        'outline-variant': '#262D38',
+        radiant: '#9EC5FF',
+        dire: '#FF6B81',
+        gold: '#FFB86B',
+      },
+      borderRadius: {
+        sm: '0px',
+        DEFAULT: '2px',
+        md: '4px',
+        lg: '6px',
+        full: '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        section: '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        display: ['"Alata"', 'sans-serif'],
+        headline: ['"Alata"', 'sans-serif'],
+        title: ['"Ubuntu"', 'sans-serif'],
+        body: ['"Ubuntu"', 'sans-serif'],
+        label: ['"Ubuntu"', 'sans-serif'],
+        mono: ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+    },
+  },
+  plugins: [forms, containerQueries],
+};
