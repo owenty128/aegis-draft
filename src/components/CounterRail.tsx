@@ -47,7 +47,7 @@ export function CounterRail({
     .slice(0, search.trim() ? 10 : 7);
 
   return (
-    <div className="flex flex-col gap-gutter-xs">
+    <div className="flex flex-col gap-gutter-xs crt-stagger-1">
       <div className="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
         <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">
           ТОП КОНТРПИКОВ
@@ -62,7 +62,7 @@ export function CounterRail({
                 onClick={() => onRoleChange(tab.value)}
                 className={
                   active
-                    ? 'px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm'
+                    ? 'px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors'
                     : 'px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors'
                 }
               >
@@ -105,7 +105,11 @@ export function CounterRail({
               key={c.hero.slug}
               type="button"
               onClick={() => onSelectHero(c.hero.slug)}
-              className="w-full py-gutter-sm flex items-center justify-between gap-gutter-md text-left group"
+              className={`w-full py-gutter-sm pl-2 flex items-center justify-between gap-gutter-md text-left group border-l-2 transition-all duration-150 ${
+                active
+                  ? 'border-primary bg-surface-container/40'
+                  : 'border-transparent hover:border-outline hover:pl-3'
+              }`}
             >
               <div className="flex items-center gap-gutter-sm min-w-0">
                 <span className={`font-mono text-mono-md tabular-nums w-6 ${active ? 'text-primary phosphor-glow' : 'text-on-surface-variant'}`}>
@@ -114,11 +118,11 @@ export function CounterRail({
                 <div className={`scanline-thumb w-10 h-7 rounded-DEFAULT shrink-0 border ${active ? 'border-primary/70' : 'border-outline-variant'}`}>
                   <img src={c.hero.portraitUrl} alt={c.hero.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 </div>
-                <span className={`font-headline text-headline-md truncate ${active ? 'text-primary phosphor-glow' : 'text-on-surface-variant group-hover:text-primary'}`}>
+                <span className={`font-headline text-headline-md truncate transition-colors ${active ? 'text-primary phosphor-glow' : 'text-on-surface-variant group-hover:text-primary'}`}>
                   {c.hero.name}
                 </span>
               </div>
-              <span className={`font-mono text-mono-sm tabular-nums shrink-0 ${active ? 'text-primary' : 'text-on-surface-variant'}`}>
+              <span className={`font-mono text-mono-sm tabular-nums shrink-0 pr-1 ${active ? 'text-primary' : 'text-on-surface-variant'}`}>
                 {c.advantage >= 0 ? `+${c.advantage}%` : `${c.advantage}%`} / {c.projectedWinrate}%
               </span>
             </button>

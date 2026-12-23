@@ -9,7 +9,8 @@
                     "preview":  "vite preview",
                     "sync-db":  "node scripts/sync-db.mjs",
                     "sync-matchups":  "node scripts/sync-matchups.mjs",
-                    "sync-builds":  "node scripts/sync-builds.mjs"
+                    "sync-builds":  "node scripts/sync-builds.mjs",
+                    "validate-db":  "node scripts/validate-db.mjs"
                 },
     "dependencies":  {
                          "lucide-react":  "^0.469.0",

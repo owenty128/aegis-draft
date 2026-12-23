@@ -7,7 +7,7 @@ interface MatchupListProps {
 
 export function MatchupList({ edges, heroesBySlug }: MatchupListProps) {
   return (
-    <section className="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+    <section className="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg crt-stagger-2">
       <div className="flex items-baseline justify-between">
         <h2 className="font-headline text-headline-lg text-primary">Анализ матчапов</h2>
         <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">КЛЮЧЕВЫЕ ДУЭЛИ</span>
@@ -31,7 +31,7 @@ export function MatchupList({ edges, heroesBySlug }: MatchupListProps) {
                   </div>
                   <div className="h-1 w-28 bg-surface-container-highest overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-300 ${isDanger ? 'bg-error' : 'bg-primary'}`}
+                      className={`h-full prob-fill ${isDanger ? 'bg-error' : 'bg-primary'}`}
                       style={{ width: `${barWidth}%` }}
                     />
                   </div>

@@ -1,7 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
-import heroesRaw from './data/heroes.json';
-import itemsRaw from './data/items.json';
-import matchupsRaw from './data/matchups.json';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CounterSort, DraftSlot, HeroRecord, ItemRecord, MatchupDatabase, Role } from './types/dota';
 import { scoreCounterPicks } from './engine/draftScorer';
 import { adaptBuildForDraft } from './engine/buildAdapter';
@@ -14,10 +11,13 @@ import { CounterRail } from './components/CounterRail';
 import { WinProbBar } from './components/WinProbBar';
 import { MatchupList } from './components/MatchupList';
 import { BuildMatrix } from './components/BuildMatrix';
+import { Toast } from './components/Toast';
 
-const HEROES = heroesRaw as unknown as HeroRecord[];
-const ITEMS = itemsRaw as unknown as ItemRecord[];
-const MATCHUPS = matchupsRaw as unknown as MatchupDatabase;
+interface LoadedDatabase {
+  heroes: HeroRecord[];
+  items: ItemRecord[];
+  matchups: MatchupDatabase;
+}
 
 const INITIAL_RADIANT: DraftSlot[] = [
   { heroSlug: 'juggernaut', role: 1 },
@@ -36,38 +36,86 @@ const INITIAL_DIRE: DraftSlot[] = [
 ];
 
 export default function App() {
-  const heroesBySlug = useMemo(() => new Map(HEROES.map((h) => [h.slug, h])), []);
-  const itemsById = useMemo(() => new Map(ITEMS.map((i) => [i.id, i])), []);
+  const [db, setDb] = useState<LoadedDatabase | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const initialHash = useMemo(() => decodeDraftHash(window.location.hash, heroesBySlug), [heroesBySlug]);
-
-  const [radiant, setRadiant] = useState<DraftSlot[]>(initialHash?.radiant ?? INITIAL_RADIANT);
-  const [dire, setDire] = useState<DraftSlot[]>(initialHash?.dire ?? INITIAL_DIRE);
-  const [roleFilter, setRoleFilter] = useState<Role | 'all'>(initialHash?.roleFilter ?? 'all');
+  const [radiant, setRadiant] = useState<DraftSlot[]>(INITIAL_RADIANT);
+  const [dire, setDire] = useState<DraftSlot[]>(INITIAL_DIRE);
+  const [roleFilter, setRoleFilter] = useState<Role | 'all'>('all');
   const [sortBy, setSortBy] = useState<CounterSort>('advantage');
-  const [selectedSlug, setSelectedSlug] = useState<string>(initialHash?.selectedSlug ?? 'axe');
+  const [selectedSlug, setSelectedSlug] = useState<string>('axe');
   const [overrideRole, setOverrideRole] = useState<Role | null>(null);
   const [pickerTarget, setPickerTarget] = useState<{ side: 'radiant' | 'dire'; index: number } | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const notify = useCallback((msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2200);
+  }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      import('./data/heroes.json'),
+      import('./data/items.json'),
+      import('./data/matchups.json'),
+    ])
+      .then(([hMod, iMod, mMod]) => {
+        if (cancelled) return;
+        const heroes = hMod.default as unknown as HeroRecord[];
+        const items = iMod.default as unknown as ItemRecord[];
+        const matchups = mMod.default as unknown as MatchupDatabase;
+        const bySlug = new Map(heroes.map((h) => [h.slug, h]));
+
+        const parsed = decodeDraftHash(window.location.hash, bySlug);
+        if (parsed) {
+          setRadiant(parsed.radiant);
+          setDire(parsed.dire);
+          setRoleFilter(parsed.roleFilter);
+          setSelectedSlug(parsed.selectedSlug);
+        }
+
+        setDb({ heroes, items, matchups });
+      })
+      .catch((err) => {
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : 'Ошибка загрузки базы');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!db) return;
     const nextHash = encodeDraftHash(radiant, dire, selectedSlug, roleFilter);
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash);
     }
-  }, [radiant, dire, selectedSlug, roleFilter]);
+  }, [db, radiant, dire, selectedSlug, roleFilter]);
 
-  const candidates = useMemo(
-    () =>
-      scoreCounterPicks({
-        allies: radiant,
-        enemies: dire,
-        targetRole: roleFilter,
-        sortBy,
-        heroes: HEROES,
-        matchupDb: MATCHUPS,
-      }),
-    [radiant, dire, roleFilter, sortBy]
+  const heroesBySlug = useMemo(
+    () => new Map((db?.heroes ?? []).map((h) => [h.slug, h])),
+    [db]
   );
+  const itemsById = useMemo(
+    () => new Map((db?.items ?? []).map((i) => [i.id, i])),
+    [db]
+  );
+
+  const candidates = useMemo(() => {
+    if (!db) return [];
+    return scoreCounterPicks({
+      allies: radiant,
+      enemies: dire,
+      targetRole: roleFilter,
+      sortBy,
+      heroes: db.heroes,
+      matchupDb: db.matchups,
+    });
+  }, [db, radiant, dire, roleFilter, sortBy]);
 
   const activeCandidate =
     candidates.find((c) => c.hero.slug === selectedSlug) ?? candidates[0];
@@ -79,23 +127,20 @@ export default function App() {
         ? roleFilter
         : activeCandidate?.hero.roles[0] ?? 3;
 
-  const adaptedBuild = useMemo(
-    () =>
-      activeCandidate
-        ? adaptBuildForDraft({
-            hero: activeCandidate.hero,
-            role: activeRole,
-            enemies: dire,
-            heroes: HEROES,
-            items: ITEMS,
-          })
-        : null,
-    [activeCandidate, activeRole, dire]
-  );
+  const adaptedBuild = useMemo(() => {
+    if (!db || !activeCandidate) return null;
+    return adaptBuildForDraft({
+      hero: activeCandidate.hero,
+      role: activeRole,
+      enemies: dire,
+      heroes: db.heroes,
+      items: db.items,
+    });
+  }, [db, activeCandidate, activeRole, dire]);
 
   const filledSlots = [...radiant, ...dire].filter((s) => s.heroSlug).length;
   const openRadiantIdx = radiant.findIndex((s) => !s.heroSlug);
-  const matrixCoverage = Object.keys(MATCHUPS.matrix ?? {}).length;
+  const matrixCoverage = Object.keys(db?.matchups.matrix ?? {}).length;
 
   const takenSlugs = useMemo(
     () => new Set([...radiant, ...dire].map((s) => s.heroSlug).filter((s): s is string => Boolean(s))),
@@ -109,6 +154,7 @@ export default function App() {
     setSortBy('advantage');
     setSelectedSlug('axe');
     setOverrideRole(null);
+    notify('Драфт сброшен');
   };
 
   const handleSelectHero = (slug: string) => {
@@ -121,6 +167,7 @@ export default function App() {
     setRadiant((prev) =>
       prev.map((slot, i) => (i === openRadiantIdx ? { ...slot, heroSlug: activeCandidate.hero.slug, role: activeRole } : slot))
     );
+    notify(`${activeCandidate.hero.name} добавлен в пик`);
   };
 
   const handleSelectPickerHero = (slug: string | null) => {
@@ -146,17 +193,51 @@ export default function App() {
     setDire((prev) =>
       prev.map((slot, i) => (i === index ? { ...slot, selectedBuildId: buildId } : slot))
     );
+    notify('Билд врага переключён');
   };
 
   const handleImportMatch = async (matchId: string) => {
-    const res = await fetchOpenDotaMatch(matchId, HEROES);
+    if (!db) return;
+    const res = await fetchOpenDotaMatch(matchId, db.heroes);
     setRadiant((prev) => prev.map((s, i) => ({ ...s, heroSlug: res.radiant[i] ?? null })));
     setDire((prev) => prev.map((s, i) => ({ ...s, heroSlug: res.dire[i] ?? null, pinnedThreat: false })));
+    notify(`Загружен матч #${matchId.replace(/\D/g, '')}`);
   };
 
   const handleCopyShareLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
   };
+
+  if (loadError) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-gutter-lg gap-gutter-md">
+        <span className="font-mono text-mono-md text-error uppercase">ОШИБКА ЗАГРУЗКИ БАЗЫ</span>
+        <p className="font-body text-body-md text-on-surface-variant">{loadError}</p>
+        <button type="button" onClick={() => window.location.reload()} className="crt-cta px-gutter-lg py-gutter-xs rounded-full font-label text-label-lg">
+          Перезагрузить
+        </button>
+      </div>
+    );
+  }
+
+  if (!db) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-gutter-lg gap-gutter-md">
+        <div className="flex items-center gap-gutter-sm">
+          <span className="w-2.5 h-2.5 rounded-full bg-primary phosphor-glow animate-pulse" />
+          <span className="font-display text-headline-md tracking-widest text-primary phosphor-glow">
+            AEGIS // 7.42a
+          </span>
+        </div>
+        <div className="w-56 h-1 bg-surface-container-highest overflow-hidden border border-outline-variant">
+          <div className="h-full bg-primary crt-loader-bar" />
+        </div>
+        <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">
+          Загрузка базы 128 героев...
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -202,7 +283,7 @@ export default function App() {
             />
           </section>
 
-          <section key={`${activeCandidate.hero.slug}-${activeRole}`} className="lg:col-span-7 flex flex-col gap-gutter-lg crt-enter">
+          <section key={`${activeCandidate.hero.slug}-${activeRole}`} className="lg:col-span-7 flex flex-col gap-gutter-lg">
             <WinProbBar candidate={activeCandidate} />
             <MatchupList edges={activeCandidate.matchupBreakdown} heroesBySlug={heroesBySlug} />
             <BuildMatrix
@@ -210,6 +291,7 @@ export default function App() {
               role={activeRole}
               build={adaptedBuild}
               onCopyShareLink={handleCopyShareLink}
+              onNotify={notify}
             />
           </section>
         </main>
@@ -218,18 +300,20 @@ export default function App() {
       <footer className="border-t border-outline-variant mt-auto">
         <div className="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
           <span>AEGISDRAFT // MONOCHROME SCANLINE</span>
-          <span>PATCH 7.42a • {MATCHUPS.updatedAt ? `БАЗА ${MATCHUPS.updatedAt}` : 'DOTA 2 ANALYZER'}</span>
+          <span>PATCH 7.42a • {db.matchups.updatedAt ? `БАЗА ${db.matchups.updatedAt}` : 'DOTA 2 ANALYZER'}</span>
         </div>
       </footer>
 
       {pickerTarget && (
         <HeroPickerModal
-          heroes={HEROES}
+          heroes={db.heroes}
           takenSlugs={takenSlugs}
           onSelect={handleSelectPickerHero}
           onClose={() => setPickerTarget(null)}
         />
       )}
+
+      <Toast message={toastMsg} />
     </div>
   );
 }

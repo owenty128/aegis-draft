@@ -1,5 +1,5 @@
 import type { DraftSlot, HeroRecord, ItemRecord, Role } from '../types/dota';
-import type { AdaptedBuild } from './buildAdapter';
+import type { AdaptedBuild, AdaptedItemSlot } from './buildAdapter';
 
 const ITEM_CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items';
 
@@ -9,6 +9,121 @@ export function getItemIconUrl(item: ItemRecord): string {
 
 export function formatGold(value: number): string {
   return value.toLocaleString('ru-RU') + ' G';
+}
+
+function sanitizeVdf(text: string): string {
+  return text.replace(/\\/g, '/').replace(/"/g, "'").replace(/[\r\n]+/g, ' ').trim();
+}
+
+function toValveItemName(item: ItemRecord): string {
+  return `item_${item.iconSlug ?? item.id}`;
+}
+
+function getGuideRoleToken(role: Role): string {
+  switch (role) {
+    case 1:
+    case 2:
+      return '#DOTA_HeroGuide_Role_Core';
+    case 3:
+      return '#DOTA_HeroGuide_Role_OffLane';
+    case 4:
+      return '#DOTA_HeroGuide_Role_Roaming';
+    case 5:
+      return '#DOTA_HeroGuide_Role_Support';
+  }
+}
+
+function renderItemSection(title: string, slots: AdaptedItemSlot[], indent: string): string {
+  const lines = slots.map((s) => `${indent}\t"item"\t\t"${toValveItemName(s.item)}"`).join('\n');
+  return `${indent}"${title}"\n${indent}{\n${lines}\n${indent}}`;
+}
+
+export function generateDotaBuildVdf(hero: HeroRecord, role: Role, build: AdaptedBuild): string {
+  const ts = Math.floor(Date.now() / 1000);
+  const title = sanitizeVdf(`AegisDraft 7.42a — ${hero.name} (Pos ${role})`);
+  const overview = sanitizeVdf(
+    `Прокачка: ${build.skillOrder} | Таланты: ${build.talents} | Нейтралки: T1 ${build.neutrals.t1.join('/')} / T2 ${build.neutrals.t2.join('/')} / T3 ${build.neutrals.t3.join('/')} / T4 ${build.neutrals.t4.join('/')} (${build.neutrals.enchantment})`
+  );
+
+  const tooltipLines: string[] = [];
+  const seen = new Set<string>();
+  for (const s of [...build.start, ...build.core, ...build.late]) {
+    const key = toValveItemName(s.item);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tooltipLines.push(`\t\t\t"${key}"\t\t"${sanitizeVdf(s.reason)}"`);
+  }
+
+  return [
+    '"guidedata"',
+    '{',
+    `\t"Hero"\t\t"${sanitizeVdf(hero.slug)}"`,
+    `\t"Title"\t\t"${title}"`,
+    `\t"Role"\t\t"${getGuideRoleToken(role)}"`,
+    '\t"GameplayVersion"\t\t"7.42a"',
+    `\t"Overview"\t\t"${overview}"`,
+    '\t"GuideRevision"\t\t"1"',
+    '\t"AssociatedWorkshopItemID"\t\t"0"',
+    '\t"OriginalCreatorID"\t\t"0"',
+    '\t"GuideFormatVersion"\t\t"2"',
+    `\t"TimeUpdated"\t\t"${ts}"`,
+    `\t"TimeCreated"\t\t"${ts}"`,
+    '\t"ItemBuild"',
+    '\t{',
+    '\t\t"Items"',
+    '\t\t{',
+    renderItemSection('#DOTA_Item_Build_Starting_Items', build.start, '\t\t\t'),
+    renderItemSection('#DOTA_Item_Build_Core_Items', build.core, '\t\t\t'),
+    renderItemSection('#DOTA_Item_Build_Luxury', build.late, '\t\t\t'),
+    '\t\t}',
+    '\t\t"ItemTooltips"',
+    '\t\t{',
+    ...tooltipLines,
+    '\t\t}',
+    '\t}',
+    '\t"AbilityBuild"',
+    '\t{',
+    '\t\t"AbilityOrder"',
+    '\t\t{',
+    '\t\t}',
+    '\t\t"AbilityTooltips"',
+    '\t\t{',
+    '\t\t}',
+    '\t}',
+    '}',
+    '',
+  ].join('\n');
+}
+
+export function generateDotaItembuildTxt(hero: HeroRecord, role: Role, build: AdaptedBuild): string {
+  const title = sanitizeVdf(`AegisDraft 7.42a — ${hero.name} (Pos ${role})`);
+  return [
+    '"itembuilds"',
+    '{',
+    '\t"author"\t\t"AegisDraft 7.42a"',
+    `\t"hero"\t\t"npc_dota_hero_${sanitizeVdf(hero.slug)}"`,
+    `\t"Title"\t\t"${title}"`,
+    '\t"Items"',
+    '\t{',
+    renderItemSection('#DOTA_Item_Build_Starting_Items', build.start, '\t\t'),
+    renderItemSection('#DOTA_Item_Build_Core_Items', build.core, '\t\t'),
+    renderItemSection('#DOTA_Item_Build_Luxury', build.late, '\t\t'),
+    '\t}',
+    '}',
+    '',
+  ].join('\n');
+}
+
+export function downloadTextFile(filename: string, content: string): void {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 export function formatBuildClipboard(hero: HeroRecord, role: Role, build: AdaptedBuild): string {

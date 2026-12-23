@@ -1,4 +1,126 @@
 {
-  "heroes": {},
-  "extraHeroes": {}
+  "version": "7.42a",
+  "removedItems": ["javelin", "khanda", "helm_of_the_overlord"],
+  "heroes": {
+    "meepo": {
+      "attr": "all",
+      "profileLabel": "Универсал • Сплитпуш (7.42a)"
+    },
+    "void_spirit": {
+      "attr": "all",
+      "roles": [1, 2],
+      "profileLabel": "Мобильность • 125% Potency",
+      "threats": ["mobility", "phys_crit", "magic_burst"],
+      "innateCounters": ["interrupt", "armor_shred"],
+      "probableBuilds": [
+        {
+          "id": "vs_deso",
+          "label": "Керри Desolator (125% Item Potency)",
+          "role": 1,
+          "probability": 0.55,
+          "items": ["power_treads", "desolator", "manta", "bkb"],
+          "extraThreats": ["phys_crit", "mobility"]
+        },
+        {
+          "id": "vs_magic",
+          "label": "Мид Kaya+Sange + Aghs + Octarine",
+          "role": 2,
+          "probability": 0.45,
+          "items": ["kaya_and_sange", "aghanims_scepter", "octarine_core"],
+          "extraThreats": ["magic_burst", "mobility"]
+        }
+      ],
+      "builds": {
+        "1": {
+          "role": 1,
+          "start": ["power_treads", "dragon_lance"],
+          "core": ["desolator", "manta"],
+          "late": ["bkb", "abyssal_blade"],
+          "situationalPool": ["aghanims_scepter", "monkey_king_bar", "nullifier", "skadi", "bloodthorn"],
+          "skillOrder": "E → Q → R → Stats",
+          "talents": "10R · 15L · 20R · 25L",
+          "neutrals": {
+            "t1": ["Red Ledger"],
+            "t2": ["Imp Claw"],
+            "t3": ["Vile Phial"],
+            "t4": ["Mind Breaker"],
+            "enchantment": "Evolved / Nimble"
+          }
+        }
+      }
+    },
+    "abaddon": {
+      "attr": "all",
+      "roles": [1, 3, 5],
+      "profileLabel": "Сустейн • Сильный диспел",
+      "threats": ["high_heal", "save_mechanic", "phys_sustained"],
+      "innateCounters": ["strong_dispel", "anti_heal"]
+    },
+    "grimstroke": {
+      "attr": "int",
+      "roles": [4, 5, 2],
+      "profileLabel": "Контроль • Дубль ульты",
+      "threats": ["magic_burst", "hard_lockdown"],
+      "innateCounters": ["aoe_clear", "strong_dispel", "instant_disable"]
+    },
+    "juggernaut": {
+      "attr": "agi",
+      "roles": [1],
+      "profileLabel": "Керри • Маг-иммун • Хил (без Swiftslash)"
+    },
+    "primal_beast": {
+      "attr": "str",
+      "roles": [2, 3],
+      "profileLabel": "Темп • Пробив BKB"
+    },
+    "largo": {
+      "attr": "str",
+      "roles": [3, 4],
+      "profileLabel": "Ауры • Бард-фронтлайн"
+    }
+  },
+  "extraHeroes": {
+    "bex": {
+      "id": 156,
+      "slug": "bex",
+      "name": "Bex & Bogg",
+      "attr": "int",
+      "roles": [4, 5, 2],
+      "profileLabel": "Безумие • Космический контроль",
+      "powerSpike": "18–50+ мин",
+      "baseWinrate": 49.4,
+      "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bex.png",
+      "draftNeedsProvided": ["stun", "waveclear", "frontline"],
+      "threats": ["madness", "magic_burst", "channeling", "hard_lockdown"],
+      "innateCounters": ["aoe_clear", "instant_disable"],
+      "probableBuilds": [
+        {
+          "id": "bex_sup",
+          "label": "Поз. 4: Bloodslinger + Shard + Aghs (7.42a)",
+          "role": 4,
+          "probability": 0.75,
+          "items": ["bloodslinger", "aghanims_shard", "aghanims_scepter", "shivas_guard"],
+          "extraThreats": ["madness", "magic_burst"]
+        }
+      ],
+      "builds": {
+        "4": {
+          "role": 4,
+          "start": ["bloodslinger", "arcane_boots"],
+          "core": ["aghanims_shard", "glimmer_cape"],
+          "late": ["aghanims_scepter", "shivas_guard"],
+          "situationalPool": ["aether_lens", "caduceus", "bkb", "octarine_core", "starforge"],
+          "skillOrder": "Q → E → W → R",
+          "talents": "10R · 15L · 20R · 25L",
+          "neutrals": {
+            "t1": ["Pollywog Charm", "Red Ledger"],
+            "t2": ["Spellslinger", "Psychic Headband"],
+            "t3": ["Ceremonial Robe"],
+            "t4": ["Helm of the Hivemind"],
+            "enchantment": "Timeless / Keen-Eyed"
+          }
+        }
+      }
+    }
+  }
 }

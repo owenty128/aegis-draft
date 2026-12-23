@@ -109,7 +109,7 @@
     ],
     "profileLabel": "Инициатор • Стан",
     "powerSpike": "14–28 мин",
-    "baseWinrate": 46.2,
+    "baseWinrate": 46.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png?",
     "draftNeedsProvided": [
       "stun",
@@ -317,7 +317,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 52.4,
+    "baseWinrate": 52.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bloodseeker.png?",
     "draftNeedsProvided": [
       "stun"
@@ -680,7 +680,7 @@
     "roles": [
       1
     ],
-    "profileLabel": "Керри • Маг-иммун • Хил",
+    "profileLabel": "Керри • Маг-иммун • Хил (без Swiftslash)",
     "powerSpike": "18–36 мин",
     "baseWinrate": 48.9,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png?",
@@ -1459,7 +1459,7 @@
     ],
     "profileLabel": "Initiator • Disabler",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 52,
+    "baseWinrate": 52.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sand_king.png?",
     "draftNeedsProvided": [
       "stun"
@@ -2066,7 +2066,7 @@
     ],
     "profileLabel": "Глобал нюк • True Sight",
     "powerSpike": "14–35 мин",
-    "baseWinrate": 48.5,
+    "baseWinrate": 48.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/zuus.png?",
     "draftNeedsProvided": [
       "waveclear"
@@ -2546,7 +2546,7 @@
     ],
     "profileLabel": "Срез брони • True Sight",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 48.5,
+    "baseWinrate": 48.6,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slardar.png?",
     "draftNeedsProvided": [
       "stun",
@@ -3014,7 +3014,7 @@
     ],
     "profileLabel": "Disabler • Initiator",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 50.9,
+    "baseWinrate": 50.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enigma.png?",
     "draftNeedsProvided": [
       "stun"
@@ -3217,7 +3217,7 @@
     ],
     "profileLabel": "Carry • Nuker",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 47.9,
+    "baseWinrate": 47.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -3401,7 +3401,7 @@
     ],
     "profileLabel": "Support • Initiator",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.1,
+    "baseWinrate": 49.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/warlock.png?",
     "draftNeedsProvided": [
       "stun"
@@ -4101,7 +4101,7 @@
     ],
     "profileLabel": "Крит-керри • Уклонение",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 49.4,
+    "baseWinrate": 49.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -4197,7 +4197,7 @@
     ],
     "profileLabel": "Nuker • Pusher",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 48.9,
+    "baseWinrate": 48.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pugna.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -4781,7 +4781,7 @@
     ],
     "profileLabel": "Initiator • Disabler",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 52.7,
+    "baseWinrate": 52.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rattletrap.png?",
     "draftNeedsProvided": [
       "stun"
@@ -4985,7 +4985,7 @@
     ],
     "profileLabel": "Carry • Pusher",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 43.3,
+    "baseWinrate": 43.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/furion.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -5584,7 +5584,7 @@
     ],
     "profileLabel": "Carry • Durable",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 45.3,
+    "baseWinrate": 45.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/huskar.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -5784,7 +5784,7 @@
     ],
     "profileLabel": "Carry • Pusher",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 50,
+    "baseWinrate": 50.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -5885,7 +5885,7 @@
     ],
     "profileLabel": "Escape • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 51.3,
+    "baseWinrate": 51.4,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bounty_hunter.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -5986,7 +5986,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 51.5,
+    "baseWinrate": 51.6,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -6566,7 +6566,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 47.4,
+    "baseWinrate": 47.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/doom_bringer.png?",
     "draftNeedsProvided": [
       "stun"
@@ -6667,7 +6667,7 @@
     ],
     "profileLabel": "Carry • Durable",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 49.8,
+    "baseWinrate": 49.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ursa.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7175,7 +7175,7 @@
     ],
     "profileLabel": "Carry • Support",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 52.1,
+    "baseWinrate": 52.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/silencer.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7383,7 +7383,7 @@
     ],
     "profileLabel": "Carry • Pusher",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 54.6,
+    "baseWinrate": 54.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lycan.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -7480,7 +7480,7 @@
     ],
     "profileLabel": "Carry • Initiator",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 52.2,
+    "baseWinrate": 52.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/brewmaster.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7782,7 +7782,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 51.4,
+    "baseWinrate": 51.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/chaos_knight.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7884,9 +7884,9 @@
     "roles": [
       1
     ],
-    "profileLabel": "Carry • Escape",
+    "profileLabel": "Универсал • Сплитпуш (7.42a)",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 55.3,
+    "baseWinrate": 55.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/meepo.png?",
     "draftNeedsProvided": [
       "stun"
@@ -7984,7 +7984,7 @@
     ],
     "profileLabel": "Support • Initiator",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 45.8,
+    "baseWinrate": 45.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/treant.png?",
     "draftNeedsProvided": [
       "stun"
@@ -8083,7 +8083,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.1,
+    "baseWinrate": 49,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png?",
     "draftNeedsProvided": [
       "stun"
@@ -8278,7 +8278,7 @@
     ],
     "profileLabel": "Support • Disabler",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.4,
+    "baseWinrate": 49.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png?",
     "draftNeedsProvided": [
       "stun"
@@ -8579,7 +8579,7 @@
     ],
     "profileLabel": "Иллюзии • Уклонение Eelskin",
     "powerSpike": "24–45 мин",
-    "baseWinrate": 50,
+    "baseWinrate": 50.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/naga_siren.png?",
     "draftNeedsProvided": [
       "push"
@@ -8661,7 +8661,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.7,
+    "baseWinrate": 49.8,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/keeper_of_the_light.png?",
     "draftNeedsProvided": [
       "stun"
@@ -8763,7 +8763,7 @@
     ],
     "profileLabel": "Support • Escape",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.4,
+    "baseWinrate": 49.5,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/wisp.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -8965,7 +8965,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 49.1,
+    "baseWinrate": 49.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slark.png?",
     "draftNeedsProvided": [
       "stun"
@@ -9065,7 +9065,7 @@
     ],
     "profileLabel": "Carry • Disabler",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 47.8,
+    "baseWinrate": 47.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png?",
     "draftNeedsProvided": [
       "stun"
@@ -9265,7 +9265,7 @@
     ],
     "profileLabel": "Фронтлайн • Сейв",
     "powerSpike": "15–32 мин",
-    "baseWinrate": 43.8,
+    "baseWinrate": 43.7,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/centaur.png?",
     "draftNeedsProvided": [
       "stun",
@@ -9769,7 +9769,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49.2,
+    "baseWinrate": 49.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skywrath_mage.png?",
     "draftNeedsProvided": [
       "stun"
@@ -10407,7 +10407,7 @@
     ],
     "profileLabel": "Nuker • Escape",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 48,
+    "baseWinrate": 48.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earth_spirit.png?",
     "draftNeedsProvided": [
       "stun"
@@ -10509,7 +10509,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 46.4,
+    "baseWinrate": 46.3,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abyssal_underlord.png?",
     "draftNeedsProvided": [
       "stun"
@@ -10806,7 +10806,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 52.8,
+    "baseWinrate": 52.9,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/oracle.png?",
     "draftNeedsProvided": [
       "stun"
@@ -11007,7 +11007,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 50.1,
+    "baseWinrate": 50.2,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/arc_warden.png?",
     "draftNeedsProvided": [],
     "threats": [
@@ -12008,7 +12008,7 @@
     ],
     "profileLabel": "Support • Nuker",
     "powerSpike": "12–28 мин",
-    "baseWinrate": 49,
+    "baseWinrate": 49.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ringmaster.png?",
     "draftNeedsProvided": [
       "stun"
@@ -12492,7 +12492,7 @@
     ],
     "profileLabel": "Carry • Escape",
     "powerSpike": "22–40 мин",
-    "baseWinrate": 45,
+    "baseWinrate": 45.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kez.png?",
     "draftNeedsProvided": [
       "stun"
@@ -12583,7 +12583,7 @@
     }
   },
   {
-    "id": 150,
+    "id": 156,
     "slug": "bex",
     "name": "Bex & Bogg",
     "attr": "int",
@@ -12594,8 +12594,8 @@
     ],
     "profileLabel": "Безумие • Космический контроль",
     "powerSpike": "18–50+ мин",
-    "baseWinrate": 48.1,
-    "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bex.png?",
+    "baseWinrate": 49.4,
+    "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bex.png",
     "draftNeedsProvided": [
       "stun",
       "waveclear",
@@ -12684,7 +12684,7 @@
     ],
     "profileLabel": "Ауры • Бард-фронтлайн",
     "powerSpike": "14–32 мин",
-    "baseWinrate": 49.2,
+    "baseWinrate": 49.1,
     "portraitUrl": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/largo.png?",
     "draftNeedsProvided": [
       "frontline",

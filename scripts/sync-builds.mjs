@@ -216,6 +216,13 @@ function sortPopularityBucket(rawMap, itemIdsMap, constantsItems, slugToLocalId,
 
 async function main() {
   const updateAll = process.argv.includes('--all');
+  const forceManual = process.argv.includes('--force-manual');
+  const manualPath = path.resolve('src/data/patch-742a-manual.json');
+  const manual = JSON.parse(await fs.readFile(manualPath, 'utf8').catch(() => '{"heroes":{},"extraHeroes":{}}'));
+  const pinnedSlugs = new Set([
+    ...Object.keys(manual.heroes ?? {}),
+    ...Object.keys(manual.extraHeroes ?? {}),
+  ]);
   const heroesPath = path.resolve('src/data/heroes.json');
   const itemsPath = path.resolve('src/data/items.json');
 
@@ -263,7 +270,13 @@ async function main() {
     return slug;
   };
 
-  const targets = heroes.filter((h) => h.id && h.id < 200 && (updateAll || isPlaceholderHero(h)));
+  const targets = heroes.filter(
+    (h) =>
+      h.id &&
+      h.id < 200 &&
+      (forceManual || !pinnedSlugs.has(h.slug)) &&
+      (updateAll || isPlaceholderHero(h))
+  );
   console.log(`К обновлению: ${targets.length} из ${heroes.length} героев (~${Math.ceil((targets.length * DELAY_MS) / 60000)} мин)...`);
 
   let updatedHeroes = 0;

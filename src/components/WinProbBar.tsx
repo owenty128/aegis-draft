@@ -5,15 +5,15 @@ export function WinProbBar({ candidate }: { candidate: ScoredCandidate }) {
   const direProb = Number((100 - radProb).toFixed(1));
 
   return (
-    <section className="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+    <section className="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg crt-stagger-1">
       <div className="flex flex-col gap-gutter-xs">
         <div className="flex items-center justify-between font-mono text-mono-sm">
-          <span className="text-primary">СВЕТ {radProb}%</span>
+          <span className="text-primary tabular-nums">СВЕТ {radProb}%</span>
           <span className="text-on-surface-variant tracking-wider">ВЕРОЯТНОСТЬ ПОБЕДЫ С ПИКОМ</span>
-          <span className="text-on-surface-variant">{direProb}% ТЬМА</span>
+          <span className="text-on-surface-variant tabular-nums">{direProb}% ТЬМА</span>
         </div>
         <div className="h-2 w-full flex border border-outline-variant overflow-hidden">
-          <div className="bg-primary transition-all duration-300" style={{ width: `${radProb}%` }} />
+          <div className="bg-primary prob-fill" style={{ width: `${radProb}%` }} />
           <div className="hatched-bar flex-1" />
         </div>
       </div>
@@ -33,7 +33,7 @@ export function WinProbBar({ candidate }: { candidate: ScoredCandidate }) {
         </div>
         <div>
           <div className="font-mono text-mono-sm text-on-surface-variant uppercase">ВИНРЕЙТ</div>
-          <div className="font-mono text-mono-md text-primary mt-gutter-xs">{candidate.projectedWinrate}%</div>
+          <div className="font-mono text-mono-md text-primary mt-gutter-xs tabular-nums">{candidate.projectedWinrate}%</div>
         </div>
         <div>
           <div className="font-mono text-mono-sm text-on-surface-variant uppercase">СИНЕРГИЯ</div>

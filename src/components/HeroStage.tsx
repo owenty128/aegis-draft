@@ -41,6 +41,7 @@ export function HeroStage({
 
   return (
     <div className="hero-void-stage h-72 sm:h-80 w-full flex flex-col justify-end p-gutter-md border border-outline-variant/40 crt-enter">
+      <div className="hero-scan-beam" />
       {!imgBroken ? (
         <img
           src={hero.portraitUrl}
